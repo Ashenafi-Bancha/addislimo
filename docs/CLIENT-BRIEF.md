@@ -13,9 +13,24 @@ accounted for below, with the file that now owns it.
 
 ## Page 2 — Airport transfer, City tour, Summit, Expats
 
-All four lists are rendered as **tabs** (as the document asks: "list … with tab")
-in the "Where We Take You" section of the Airport Transfer page. Data:
-`frontend/src/data/airport.ts` → `airportDestinationGroups`.
+All four lists are rendered as **tabs** (as the document asks: "list … with
+tab") in the "Where we take you" section of the Airport Transfer page. Each
+entry is a card carrying what the client asked a hotel to show — photograph,
+district, a line of description, and a button that opens the booking wizard
+with the service and destination already chosen. A hotel card also fills in
+Bole as the pickup, so the reader lands on the date step.
+
+Three files, split by who owns what:
+
+| | |
+| --- | --- |
+| `frontend/src/data/airport.ts` | the four lists, as names. Editable in the admin, so the client can add a hotel without a developer |
+| `frontend/src/data/place-details.ts` | the photograph, district and description for each name, and which service each tab books |
+| `frontend/src/components/sections/PlaceTabs.tsx` | the tabs and the cards |
+
+A name with no detail still renders and is still bookable — it shows its
+initials instead of a photograph. That is what lets the client add a place in
+the admin and have it work immediately.
 
 | Document heading | Items | Tab |
 | --- | --- | --- |

@@ -107,9 +107,12 @@ Things that are deliberately unfinished, waiting on the client:
 - Social links point at bare domains.
 - Some partner logos hot-link to Clearbit; they fall back to a monogram when
   the request fails.
-- Fleet photography is Unsplash placeholder imagery. Destination photography
-  is too, except where `photos` in `data/destinations.ts` names a real one:
-  Abrehot Library and the Adwa Museum have theirs.
+- Fleet photography is Unsplash placeholder imagery.
+- Destination photography is the client's own for 41 of the 69 cards, through
+  `data/place-photos.ts`, which reads `assets/images/places/` and matches by
+  the destination's name. The 28 without are food, entertainment and
+  restaurant entries, still on the category pool. Adding one is: drop the
+  file in that folder, add its name to the table.
 - Vehicle classes in the booking wizard use emoji instead of photos.
 - A submitted booking is not stored anywhere. The confirmation screen hands
   it to WhatsApp, the reader's mail app or the phone, whichever the client has

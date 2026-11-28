@@ -16,6 +16,7 @@
 
 import abrehotLibrary from '@/assets/images/abrehot-library.webp'
 import adwaMuseum from '@/assets/images/adwa-museum.webp'
+import { photoFor } from './place-photos'
 
 export type Category =
   | 'all'
@@ -89,9 +90,10 @@ const imagePool: Record<'heritage' | 'nature' | 'city' | 'dining', string[]> = {
 /**
  * The client's own photographs, keyed by the destination's exact name.
  *
- * Both are among the most visited places in the city, so they were the first
- * two to be shot. They are cropped to the ratio the pool is requested at and
- * sized for the card at 2x, which is why 5 MB of source PNG ships as 169 kB.
+ * These two were shot first and live beside the other bundled images; the
+ * rest arrived as a set and are looked up by `place-photos.ts`, which reads
+ * the whole folder rather than naming each file here. Either way a named
+ * photograph beats the pool, and a destination with neither still renders.
  */
 const photos: Record<string, string> = {
   'Abrehot Library': abrehotLibrary,
@@ -109,7 +111,7 @@ function build(
   return entries.map((entry, i) => ({
     ...entry,
     cat,
-    img: photos[entry.name] ?? pool[i % pool.length],
+    img: photos[entry.name] ?? photoFor(entry.name) ?? pool[i % pool.length],
   }))
 }
 

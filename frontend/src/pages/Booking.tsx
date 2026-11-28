@@ -2,6 +2,7 @@ import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import type { Page } from '@/app/routes'
 import Reveal from '@/components/ui/Reveal'
 import { serviceOptions, stepLabels, vehicleOptions } from '@/features/booking/booking.data'
+import { takeBookingIntent } from '@/features/booking/intent'
 import { submitBooking } from '@/features/booking/submit'
 import { ApiError } from '@/lib/api'
 import { useContent } from '@/features/cms'
@@ -29,20 +30,30 @@ type Step = 1 | 2 | 3 | 4 | 5
  */
 export default function Booking({ navigate }: Props) {
   const business = useContent('business')
-  const [step, setStep] = useState<Step>(1)
+
+  /**
+   * A reader who pressed "Book a Ride" on a hotel card arrives with the
+   * service and the destination already decided. Taken once, at mount, so a
+   * later visit to this page is a fresh booking rather than last week's trip.
+   */
+  const [intent] = useState(takeBookingIntent)
+
+  // Start on the first step they have not answered: having just chosen the
+  // Sheraton, being shown the service list again reads as not having listened.
+  const [step, setStep] = useState<Step>(() => (intent?.destination && intent.serviceId ? 3 : 1))
   const [tried, setTried] = useState<Record<number, boolean>>({})
   const [sending, setSending] = useState(false)
   /** A refusal from the server, shown under the button rather than swallowed. */
   const [sendError, setSendError] = useState('')
 
-  const [service, setService] = useState('')
-  const [pickup, setPickup] = useState('')
-  const [destination, setDestination] = useState('')
+  const [service, setService] = useState<string>(intent?.serviceId ?? '')
+  const [pickup, setPickup] = useState(intent?.pickup ?? '')
+  const [destination, setDestination] = useState(intent?.destination ?? '')
   const [date, setDate] = useState('')
   const [time, setTime] = useState('')
   const [passengers, setPassengers] = useState('1')
   const [luggage, setLuggage] = useState('1')
-  const [vehicle, setVehicle] = useState('')
+  const [vehicle, setVehicle] = useState<string>(intent?.vehicleClass ?? '')
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')

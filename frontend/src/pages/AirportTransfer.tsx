@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useContent } from '@/features/cms'
 import type { Page } from '@/app/routes'
+import PlaceTabs from '@/components/sections/PlaceTabs'
 import Reveal from '@/components/ui/Reveal'
 import { t } from '@/features/i18n'
 
@@ -13,11 +14,7 @@ export default function AirportTransfer({ navigate }: Props) {
   const [dest, setDest] = useState('')
   const [pax, setPax] = useState('1')
   const [veh, setVeh] = useState('Executive Sedan')
-  const { heroImage, steps: airportSteps, features: airportFeatures, destinationGroups: airportDestinationGroups } = useContent('airport')
-  const [group, setGroup] = useState(airportDestinationGroups[0]?.id ?? '')
-
-  // The admin can rename or remove groups, so fall back rather than assume.
-  const activeGroup = airportDestinationGroups.find(g => g.id === group) ?? airportDestinationGroups[0]
+  const { heroImage, steps: airportSteps, features: airportFeatures, destinationGroups } = useContent('airport')
 
   return (
     <div style={{ background: 'var(--ink)', minHeight: '100vh', paddingTop: 'var(--nav-h)' }}>
@@ -163,55 +160,22 @@ export default function AirportTransfer({ navigate }: Props) {
         </div>
       </section>
 
-      {/* Where we take you — tabbed destination groups from the client document */}
-      <section style={{ padding: '80px 32px', maxWidth: 1100, margin: '0 auto' }}>
-        <p className="label-caps" style={{ color: 'var(--gold)', marginBottom: 16 }}>{t('Popular Destinations')}</p>
-        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 32, fontWeight: 600, color: '#FFFFFF', marginBottom: 8 }}>{t('Where We Take You')}</h2>
-        <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.70)', marginBottom: 32, fontStyle: 'italic' }}>
-          {t('Sample destinations. We serve any address in Addis Ababa.')}
-        </p>
+      {/* Where we take you.
+          The client's service document lists, under the airport service, the
+          hotels, districts, summit halls and expat areas it covers, and asks
+          for each list to be its own tab. Each place is a card with its
+          photograph, district and a button that opens the booking wizard with
+          the destination already chosen — a list of hotels is a brochure; a
+          list where each one is a tap from a booking is the service. */}
+      <PlaceTabs
+        eyebrow="Popular destinations"
+        title="Where we"
+        accent="take you."
+        groups={destinationGroups}
+        serviceId="airport"
+        navigate={navigate}
+      />
 
-        {/* Tab row */}
-        <div style={{ display: 'flex', gap: 2, overflowX: 'auto', scrollbarWidth: 'none', borderBottom: '1px solid rgba(255,255,255,0.1)', marginBottom: 28 }}>
-          {airportDestinationGroups.map(g => (
-            <button
-              key={g.id}
-              onClick={() => setGroup(g.id)}
-              style={{
-                background: 'none', border: 'none', cursor: 'pointer',
-                fontFamily: 'var(--font-body)', fontSize: 12, fontWeight: 600,
-                letterSpacing: '0.08em', textTransform: 'uppercase',
-                color: group === g.id ? '#FFFFFF' : 'rgba(255,255,255,0.55)',
-                padding: '14px 22px', whiteSpace: 'nowrap',
-                borderBottom: `2px solid ${group === g.id ? '#FFFFFF' : 'transparent'}`,
-                marginBottom: -1,
-                transition: 'color 0.2s, border-color 0.2s',
-              }}
-            >{g.label}</button>
-          ))}
-        </div>
-
-        <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.72)', lineHeight: 1.7, marginBottom: 28, maxWidth: 620 }}>
-          {activeGroup?.blurb}
-        </p>
-
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12 }}>
-          {(activeGroup?.places ?? []).map(place => (
-            <div key={place} style={{
-              border: '1px solid rgba(255,255,255,0.2)', padding: '10px 20px', borderRadius: '50px',
-              fontSize: 13, color: 'rgba(255,255,255,0.85)',
-              transition: 'border-color 0.2s, color 0.2s', cursor: 'default',
-            }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = '#FFFFFF'; e.currentTarget.style.color = '#FFFFFF' }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.2)'; e.currentTarget.style.color = 'rgba(255,255,255,0.85)' }}
-            >{place}</div>
-          ))}
-          <div style={{
-            border: '1px dashed rgba(255,255,255,0.2)', padding: '10px 20px', borderRadius: '50px',
-            fontSize: 13, color: 'rgba(255,255,255,0.30)',
-          }}>{t('+ Any Location in Addis')}</div>
-        </div>
-      </section>
     </div>
   )
 }

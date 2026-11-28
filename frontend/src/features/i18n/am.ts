@@ -798,6 +798,70 @@ export const am: Record<string, string> = {
   'Bookings are held for the visit that made them, so this page is empty after the tab is closed. Start again and it takes a minute.':
     'ቦታ ማስያዝ ለተደረገበት ጉብኝት ብቻ ይቆያል፤ ስለዚህ ትሩ ከተዘጋ በኋላ ይህ ገጽ ባዶ ይሆናል። እንደገና ቢጀምሩ አንድ ደቂቃ ይወስዳል።',
 
+  /* ── Where we take you (components/sections/PlaceTabs.tsx) ── */
+  'Popular destinations': 'ታዋቂ መዳረሻዎች',
+  'Where we': 'የምንወስድዎት',
+  'take you.': 'ቦታዎች።',
+  'Door to door, with a chauffeur who knows the route.':
+    'ከበር እስከ በር፣ መንገዱን በሚያውቅ ሹፌር።',
+
+  /* Hotel and district descriptions */
+  'The capital’s landmark five-star hotel, a short run from Bole.':
+    'የከተማዋ ታዋቂ ባለ አምስት ኮከብ ሆቴል፣ ከቦሌ በአጭር ርቀት።',
+  'Long-established business hotel beside the diplomatic quarter.':
+    'ከዲፕሎማቲክ አካባቢ አጠገብ የሚገኝ ለረጅም ዓመታት የቆየ የቢዝነስ ሆቴል።',
+  'On Meskel Square, within reach of the conference centres.':
+    'በመስቀል አደባባይ፣ ከኮንፈረንስ ማዕከላት በቅርብ ርቀት።',
+  'Close to the airport, convenient for an early departure.':
+    'ከአውሮፕላን ማረፊያው ቅርብ፣ ለጠዋት ጉዞ ምቹ።',
+  'Ethiopian Airlines’ hotel, minutes from the terminals.':
+    'የኢትዮጵያ አየር መንገድ ሆቴል፣ ከተርሚናሎቹ በደቂቃዎች ርቀት።',
+  'On Bole Road, among the restaurants and shops of the strip.':
+    'በቦሌ መንገድ፣ በምግብ ቤቶችና ሱቆች መካከል።',
+  'Central and straightforward, near Meskel Square.':
+    'መሃል ከተማ ላይ፣ ከመስቀል አደባባይ አጠገብ።',
+  'Give the driver the address when you book. We serve any address in the city.':
+    'ሲያስይዙ አድራሻውን ለሹፌሩ ይስጡ። በከተማዋ ውስጥ ወደ ማንኛውም አድራሻ እንወስዳለን።',
+  'The airport road itself, and everything along it.':
+    'የአውሮፕላን ማረፊያው መንገድና በመንገዱ ላይ ያሉት ሁሉ።',
+  'The Edna Mall side of Bole, dense with apartments and cafés.':
+    'የቦሌ ኤድና ሞል አካባቢ፣ በአፓርታማዎችና ካፌዎች የተሞላ።',
+  'Between the UN compounds and the city centre.':
+    'በተባበሩት መንግሥታት ግቢዎችና በመሃል ከተማ መካከል።',
+  'The palace and university quarter.': 'የቤተ መንግሥትና የዩኒቨርሲቲ አካባቢ።',
+  'The old centre, around the Adwa memorial.': 'የድሮው መሃል ከተማ፣ በዓድዋ መታሰቢያ አካባቢ።',
+  'The bank towers and the offices around them.': 'የባንክ ሕንፃዎችና በዙሪያቸው ያሉ ቢሮዎች።',
+  'Summit arrivals, delegation transfers and standing cover.':
+    'የስብሰባ መቀበያ፣ የልዑካን ማጓጓዣና ቋሚ አገልግሎት።',
+  'The Economic Commission for Africa’s conference centre.':
+    'የአፍሪካ ኢኮኖሚ ኮሚሽን የኮንፈረንስ ማዕከል።',
+  'Large conferences, exhibitions and trade events.':
+    'ትላልቅ ኮንፈረንሶች፣ ኤግዚቢሽኖችና የንግድ ዝግጅቶች።',
+  'United Nations sessions and the side meetings around them.':
+    'የተባበሩት መንግሥታት ስብሰባዎችና ተያያዥ ውይይቶች።',
+  'The largest expatriate quarter, and the airport road.':
+    'ትልቁ የውጭ ዜጎች መኖሪያ አካባቢ፣ እንዲሁም የአውሮፕላን ማረፊያው መንገድ።',
+  'Quiet residential streets off the ring road.': 'ከቀለበት መንገዱ ወጣ ያሉ ጸጥተኛ የመኖሪያ መንገዶች።',
+  'Embassies, international schools and compounds.': 'ኤምባሲዎች፣ ዓለም አቀፍ ትምህርት ቤቶችና ግቢዎች።',
+  'Family housing out towards Megenagna.': 'ወደ መገናኛ አቅጣጫ ያሉ የቤተሰብ መኖሪያዎች።',
+
+  /* Areas */
+  Central: 'መሃል ከተማ',
+  East: 'ምሥራቅ',
+  West: 'ምዕራብ',
+  'South-east': 'ደቡብ ምሥራቅ',
+  'North-east': 'ሰሜን ምሥራቅ',
+  'Arat Kilo': 'አራት ኪሎ',
+  Piassa: 'ፒያሳ',
+  'Mexico Square': 'ሜክሲኮ አደባባይ',
+  'Meskel Square': 'መስቀል አደባባይ',
+  'Taitu Street, Kazanchis': 'ጣይቱ ጎዳና፣ ካዛንቺስ',
+  'Menelik II Avenue': 'ዳግማዊ ምኒልክ ጎዳና',
+  'Bole, by the airport': 'ቦሌ፣ አውሮፕላን ማረፊያው አጠገብ',
+  'Bole Road': 'ቦሌ መንገድ',
+  'Roosevelt Street': 'ሩዝቬልት ጎዳና',
+  'Anywhere in Addis Ababa': 'በአዲስ አበባ ውስጥ በማንኛውም ቦታ',
+
   /* ── Contact ── */
   'Contact Addis Limo': 'አዲስ ሊሞን ያግኙ',
   'Talk to us': 'ያነጋግሩን',
