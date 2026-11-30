@@ -8,6 +8,7 @@ import Contact from '@/pages/Contact'
 import Corporate from '@/pages/Corporate'
 import ExploreAddis from '@/pages/ExploreAddis'
 import Home from '@/pages/Home'
+import ServiceDetail from '@/pages/ServiceDetail'
 import Services from '@/pages/Services'
 import { useLang } from '@/features/i18n'
 import { useRouter } from './router'
@@ -34,6 +35,19 @@ const pageComponents: Record<Page, PageComponent> = {
   about: About,
   contact: Contact,
   confirmation: Confirmation,
+  // Every service route renders one component, which reads the page id to
+  // decide which service it is showing.
+  'service-airport-transfer': ServiceDetail,
+  'service-city-tour': ServiceDetail,
+  'service-summit-conference': ServiceDetail,
+  'service-expat-transport': ServiceDetail,
+  'service-executive-corporate': ServiceDetail,
+  'service-tours-experiences': ServiceDetail,
+  'service-point-to-point': ServiceDetail,
+  'service-hourly-service': ServiceDetail,
+  'service-diplomatic-embassy': ServiceDetail,
+  'service-wedding': ServiceDetail,
+  'service-prom': ServiceDetail,
   'admin-login': AdminLogin,
   // The console reads the current page itself to pick a section.
   admin: AdminDashboard,

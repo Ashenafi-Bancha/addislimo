@@ -862,6 +862,48 @@ export const am: Record<string, string> = {
   'Roosevelt Street': 'ሩዝቬልት ጎዳና',
   'Anywhere in Addis Ababa': 'በአዲስ አበባ ውስጥ በማንኛውም ቦታ',
 
+  /* ── Services menu and the service detail pages ── */
+  'See all services': 'ሁሉንም አገልግሎቶች ይመልከቱ',
+  'All services': 'ሁሉም አገልግሎቶች',
+  'See every service': 'እያንዳንዱን አገልግሎት ይመልከቱ',
+  'We do not have that service.': 'ያንን አገልግሎት አንሰጥም።',
+  'What this includes': 'ይህ የሚያካትተው',
+  'Also available': 'ሌሎች አገልግሎቶች',
+  'Talk to us first': 'መጀመሪያ ያነጋግሩን',
+  'Where this takes you': 'ይህ የሚወስድዎት',
+  'Every stop,': 'እያንዳንዱ መዳረሻ፣',
+  'one tap from a booking.': 'በአንድ ጠቅታ ማስያዝ።',
+  'Where we drive': 'የምንነዳባቸው ቦታዎች',
+  'The hotels, the venues,': 'ሆቴሎቹ፣ አዳራሾቹ፣',
+  'the neighbourhoods.': 'አካባቢዎቹ።',
+  'What there is to see': 'የሚታዩ ቦታዎች',
+  'See them all →': 'ሁሉንም ይመልከቱ →',
+  '{n} places across the city.': 'በከተማዋ ውስጥ {n} ቦታዎች።',
+
+  /* Service introductions */
+  'Met at arrivals at Bole International and driven to your hotel, your Airbnb or any address in the city. The chauffeur tracks the flight, so a delay on the runway is not a car that has given up waiting.':
+    'በቦሌ ዓለም አቀፍ አውሮፕላን ማረፊያ መቀበያ ላይ ተቀብለን ወደ ሆቴልዎ፣ ወደ Airbnb ወይም በከተማዋ ወደ ማንኛውም አድራሻ እንወስድዎታለን። ሹፌሩ በረራውን ስለሚከታተል የአውሮፕላኑ መዘግየት መኪናው ጠብቆ እንዲሄድ አያደርግም።',
+  'The capital district by district, with a chauffeur who knows which road moves at which hour. Bole, Kazanchis, Piassa, Arat Kilo and Mexico, at your pace rather than a timetable.':
+    'ከተማዋን ከአካባቢ ወደ አካባቢ፣ የትኛው መንገድ በየትኛው ሰዓት እንደሚንቀሳቀስ በሚያውቅ ሹፌር። ቦሌ፣ ካዛንቺስ፣ ፒያሳ፣ አራት ኪሎና ሜክሲኮ፣ በጊዜ ሰሌዳ ሳይሆን በእርስዎ ፍጥነት።',
+  'Addis hosts the African Union, the UN Economic Commission for Africa and the conferences around them. Delegation transfers run to the summit clock, with several vehicles coordinated as one.':
+    'አዲስ አበባ የአፍሪካ ኅብረትን፣ የተባበሩት መንግሥታት የአፍሪካ ኢኮኖሚ ኮሚሽንንና በዙሪያቸው ያሉ ጉባኤዎችን ታስተናግዳለች። የልዑካን ማጓጓዣ በስብሰባው ሰዓት ይመራል፤ በርካታ ተሽከርካሪዎች እንደ አንድ ይቀናጃሉ።',
+  'A standing arrangement for living here rather than visiting: the school run, the office, the weekly shop. The same chauffeur, so your family is not explaining the route to a stranger each week.':
+    'ለጉብኝት ሳይሆን እዚህ ለመኖር የተዘጋጀ ቋሚ አገልግሎት፦ ትምህርት ቤት፣ ቢሮና ሳምንታዊ ግብይት። ተመሳሳይ ሹፌር ስለሚሆን ቤተሰብዎ በየሳምንቱ መንገዱን ለአዲስ ሰው አይገልጽም።',
+  'An account rather than a series of bookings: monthly invoicing, priority scheduling and one desk that knows your organisation. Used by businesses, embassies and NGOs in Addis.':
+    'ተከታታይ ማስያዣዎች ሳይሆን አንድ ሂሳብ፦ ወርሃዊ ክፍያ፣ ቅድሚያ የሚሰጠው መርሐ ግብርና ድርጅትዎን የሚያውቅ አንድ ዴስክ። በአዲስ አበባ በንግድ ድርጅቶች፣ በኤምባሲዎችና በመንግሥታዊ ያልሆኑ ድርጅቶች ይመረጣል።',
+  'Sixty-nine places across the city, from Lucy at the National Museum to coffee at Tomoca. Choose what you want to see and we handle the route, the timing and the waiting.':
+    'በከተማዋ ውስጥ ስድሳ ዘጠኝ ቦታዎች፣ በብሔራዊ ሙዚየም ካለችው ሉሲ እስከ ቶሞካ ቡና። ማየት የሚፈልጉትን ይምረጡ፤ መንገዱን፣ ጊዜውንና ጥበቃውን እኛ እንይዛለን።',
+  'One address to another, at a price agreed before you travel. For a meeting across town where a taxi you have to find afterwards is the part that goes wrong.':
+    'ከአንድ አድራሻ ወደ ሌላ፣ ከመጓዝዎ በፊት በተስማሙበት ዋጋ። ከስብሰባ በኋላ ታክሲ መፈለግ ለሚከብድበት የከተማ ውስጥ ቀጠሮ።',
+  'The car and the chauffeur stay with you, by the hour or the full day. Meetings, errands and the stops you did not plan, without rebooking between each one.':
+    'መኪናውና ሹፌሩ በሰዓት ወይም ለሙሉ ቀን ከእርስዎ ጋር ይቆያሉ። ስብሰባዎች፣ ተልእኮዎችና ያላቀዱዋቸው ማቆሚያዎች፣ በየመካከሉ ሳያስይዙ።',
+  'Transport for missions, embassies and visiting delegations: vetted chauffeurs, discretion as a working habit, and scheduling that holds when the day runs late.':
+    'ለሚሲዮኖች፣ ለኤምባሲዎችና ለጎብኚ ልዑካን የትራንስፖርት አገልግሎት፦ የተረጋገጡ ሹፌሮች፣ ሚስጥር መጠበቅ እንደ የሥራ ልማድ፣ እና ቀኑ ቢዘገይም የሚጸና መርሐ ግብር።',
+  'The couple, the families and the guests, moved between venues on a day with no room for a car that is late. Decorated premium vehicles and a coordinator who holds the timings.':
+    'ሙሽሮቹ፣ ቤተሰቦቹና እንግዶቹ፣ ለዘገየ መኪና ቦታ በሌለው ቀን ከአዳራሽ ወደ አዳራሽ። ያጌጡ ፕሪሚየም ተሽከርካሪዎችና ጊዜውን የሚይዝ አስተባባሪ።',
+  'Prom and graduation nights, arranged by parents and driven by vetted chauffeurs. Fixed pick-up and return times, so everyone knows when the evening ends.':
+    'የፕሮምና የምረቃ ምሽቶች፣ በወላጆች ተዘጋጅተው በተረጋገጡ ሹፌሮች ይነዳሉ። ቋሚ የመውሰጃና የመመለሻ ሰዓት፣ ምሽቱ መቼ እንደሚያልቅ ሁሉም እንዲያውቅ።',
+
   /* ── Contact ── */
   'Contact Addis Limo': 'አዲስ ሊሞን ያግኙ',
   'Talk to us': 'ያነጋግሩን',

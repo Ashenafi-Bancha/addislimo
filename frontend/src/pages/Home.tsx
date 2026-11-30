@@ -1,5 +1,7 @@
 import { pillOutline } from '@/components/ui/buttonStyles'
 import { cardTopRule, raisedCard } from '@/components/ui/cardStyles'
+import CategoryShowcase from '@/components/sections/CategoryShowcase'
+import PlaceTabs from '@/components/sections/PlaceTabs'
 import Reveal from '@/components/ui/Reveal'
 import { useTilt } from '@/hooks'
 import type { HomeService } from '@/data/services'
@@ -18,6 +20,8 @@ export default function Home({ navigate }: HomeProps) {
   const homeServices = useContent('home_services')
   const fleet = useContent('fleet')
   const { rowOne: partnersRowOne, rowTwo: partnersRowTwo } = useContent('partner_logos')
+  // The four tabbed lists from the client's service document.
+  const { destinationGroups } = useContent('airport')
   const copy = useContent('home_sections')
 
   return (
@@ -112,6 +116,23 @@ export default function Home({ navigate }: HomeProps) {
           ))}
         </div>
       </section>
+
+      {/* ── WHERE WE DRIVE ──
+          The service document's own lists, on the home page rather than only
+          on the service pages: a visitor who lands here should see the hotels
+          we meet flights at and the places we tour, each one a tap from a
+          booking, without having to go looking for them. */}
+      <PlaceTabs
+        eyebrow="Where we drive"
+        title="The hotels, the venues,"
+        accent="the neighbourhoods."
+        groups={destinationGroups}
+        serviceId="airport"
+        navigate={navigate}
+      />
+
+      {/* ── WHAT THERE IS TO SEE ── */}
+      <CategoryShowcase navigate={navigate} tone="band" />
 
       {/* ── ADDIS PHOTO FEATURE ── */}
       <section style={{ position: 'relative', height: 520, overflow: 'hidden' }}>

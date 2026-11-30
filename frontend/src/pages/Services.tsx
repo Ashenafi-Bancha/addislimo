@@ -49,6 +49,13 @@ export default function Services({ navigate }: Props) {
               className="card-hover"
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
+              // The card opens the service's own page; the button inside it
+              // still goes straight to booking, for a reader who already knows
+              // what they want.
+              onClick={() => navigate(`service-${s.slug}` as Page)}
+              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), navigate(`service-${s.slug}` as Page))}
+              role="button"
+              tabIndex={0}
               style={{
                 background: 'var(--surface-2)',
                 overflow: 'hidden',
@@ -90,7 +97,7 @@ export default function Services({ navigate }: Props) {
                   ))}
                 </ul>
                 <button
-                  onClick={() => navigate(s.page)}
+                  onClick={(e) => { e.stopPropagation(); navigate(s.page) }}
                   style={{
                     background: 'transparent', color: '#FFFFFF',
                     border: '1px solid #FFFFFF', cursor: 'pointer',

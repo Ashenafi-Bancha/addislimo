@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Page } from '@/app/routes'
 import brandLogo from '@/assets/images/addis-limo-logo.webp'
+import { serviceCatalog } from '@/data/service-catalog'
 import { mainNav as links, primaryCta, site } from '@/config/site'
 import { useScrolled } from '@/hooks'
 import LanguageSwitcher from '@/components/ui/LanguageSwitcher'
@@ -33,20 +34,26 @@ export default function Nav({ current, navigate }: NavProps) {
             <img src={brandLogo} alt={site.name} className="nav-logo" width={711} height={160} fetchPriority="high" />
           </button>
 
-          {/* Desktop nav links */}
+          {/* Desktop nav links. "Services" carries the whole catalogue: eleven
+              services is too many for a header, and a visitor who wants the
+              wedding car should not have to guess which page it is on. */}
           <nav style={{ display: 'flex', alignItems: 'center', gap: 22 }} className="hide-mobile">
             {links.map(l => (
-              <button key={l.page} onClick={() => navigate(l.page)} className="nav-link" data-active={current === l.page} style={{
-                background: 'none', border: 'none', cursor: 'pointer',
-                fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600,
-                letterSpacing: '0.1em', textTransform: 'uppercase',
-                color: current === l.page ? '#FFFFFF' : '#FFFFFF',
-                opacity: current === l.page ? 1 : 0.82,
-                transition: 'color 0.2s, opacity 0.2s', padding: 0,
-              }}
-                onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FFFFFF'; (e.currentTarget as HTMLElement).style.opacity = '1' }}
-                onMouseLeave={e => { if (current !== l.page) { (e.currentTarget as HTMLElement).style.color = '#FFFFFF'; (e.currentTarget as HTMLElement).style.opacity = '0.82' } }}
-              >{t(l.label)}</button>
+              l.page === 'services' ? (
+                <ServicesMenu key={l.page} label={l.label} current={current} navigate={navigate} />
+              ) : (
+                <button key={l.page} onClick={() => navigate(l.page)} className="nav-link" data-active={current === l.page} style={{
+                  background: 'none', border: 'none', cursor: 'pointer',
+                  fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600,
+                  letterSpacing: '0.1em', textTransform: 'uppercase',
+                  color: current === l.page ? '#FFFFFF' : '#FFFFFF',
+                  opacity: current === l.page ? 1 : 0.82,
+                  transition: 'color 0.2s, opacity 0.2s', padding: 0,
+                }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = '#FFFFFF'; (e.currentTarget as HTMLElement).style.opacity = '1' }}
+                  onMouseLeave={e => { if (current !== l.page) { (e.currentTarget as HTMLElement).style.color = '#FFFFFF'; (e.currentTarget as HTMLElement).style.opacity = '0.82' } }}
+                >{t(l.label)}</button>
+              )
             ))}
           </nav>
 
@@ -104,14 +111,35 @@ export default function Nav({ current, navigate }: NavProps) {
       {open && (
         <div style={{ background: 'rgba(0,0,0,0.97)', borderTop: '1px solid rgba(255,255,255,0.2)', padding: '20px 32px 28px' }}>
           {links.map(l => (
-            <button key={l.page} onClick={() => { navigate(l.page); setOpen(false) }} style={{
-              display: 'block', width: '100%', textAlign: 'left',
-              background: 'none', border: 'none', cursor: 'pointer',
-              fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600,
-              color: current === l.page ? '#FFFFFF' : '#FFFFFF',
-              padding: '12px 0', letterSpacing: '0.08em', textTransform: 'uppercase',
-              borderBottom: '1px solid rgba(255,255,255,0.07)',
-            }}>{t(l.label)}</button>
+            <div key={l.page}>
+              <button onClick={() => { navigate(l.page); setOpen(false) }} style={{
+                display: 'block', width: '100%', textAlign: 'left',
+                background: 'none', border: 'none', cursor: 'pointer',
+                fontFamily: 'var(--font-body)', fontSize: 13, fontWeight: 600,
+                color: current === l.page ? '#FFFFFF' : '#FFFFFF',
+                padding: '12px 0', letterSpacing: '0.08em', textTransform: 'uppercase',
+                borderBottom: '1px solid rgba(255,255,255,0.07)',
+              }}>{t(l.label)}</button>
+
+              {/* There is no hover on a phone, so the services are simply
+                  listed under their heading rather than hidden behind one. */}
+              {l.page === 'services' && (
+                <div style={{ padding: '4px 0 10px 14px', borderLeft: '1px solid var(--gold-muted)', marginLeft: 2 }}>
+                  {serviceCatalog.map(svc => (
+                    <button
+                      key={svc.slug}
+                      onClick={() => { navigate(`service-${svc.slug}` as Page); setOpen(false) }}
+                      style={{
+                        display: 'block', width: '100%', textAlign: 'left',
+                        background: 'none', border: 'none', cursor: 'pointer',
+                        fontFamily: 'var(--font-body)', fontSize: 12.5,
+                        color: 'rgba(255,255,255,0.72)', padding: '9px 0',
+                      }}
+                    >{t(svc.title)}</button>
+                  ))}
+                </div>
+              )}
+            </div>
           ))}
           <button onClick={() => { navigate(primaryCta.page); setOpen(false) }} style={{
             marginTop: 18, width: '100%', borderRadius: '50px',
@@ -128,5 +156,146 @@ export default function Nav({ current, navigate }: NavProps) {
         @media(min-width:1241px){.show-mobile{display:none!important}}
       `}</style>
     </header>
+  )
+}
+
+/**
+ * The Services menu.
+ *
+ * Opens on hover, as asked, but hover is not the only way in: the button
+ * toggles on click for a touch screen, Escape closes it, and it closes when
+ * focus leaves the group so a keyboard can pass through without trapping.
+ * The close is delayed a moment because the pointer has to cross a gap
+ * between the button and the panel, and a menu that vanishes mid-reach is
+ * worse than no menu.
+ */
+function ServicesMenu({
+  label,
+  current,
+  navigate,
+}: {
+  label: string
+  current: Page
+  navigate: (p: Page) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const closeTimer = useRef<number | undefined>(undefined)
+  const wrapRef = useRef<HTMLDivElement>(null)
+
+  const show = () => {
+    window.clearTimeout(closeTimer.current)
+    setOpen(true)
+  }
+  const hide = () => {
+    window.clearTimeout(closeTimer.current)
+    closeTimer.current = window.setTimeout(() => setOpen(false), 160)
+  }
+
+  useEffect(() => () => window.clearTimeout(closeTimer.current), [])
+
+  const go = (page: Page) => {
+    window.clearTimeout(closeTimer.current)
+    setOpen(false)
+    navigate(page)
+  }
+
+  const onServicePage = current === 'services' || current.startsWith('service-')
+
+  return (
+    <div
+      ref={wrapRef}
+      style={{ position: 'relative' }}
+      onMouseEnter={show}
+      onMouseLeave={hide}
+      onFocus={show}
+      onBlur={(e) => {
+        if (!wrapRef.current?.contains(e.relatedTarget as Node)) setOpen(false)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setOpen(false)
+      }}
+    >
+      <button
+        onClick={() => (open ? go('services') : setOpen(true))}
+        className="nav-link"
+        data-active={onServicePage}
+        aria-expanded={open}
+        aria-haspopup="true"
+        style={{
+          display: 'inline-flex', alignItems: 'center', gap: 6,
+          background: 'none', border: 'none', cursor: 'pointer',
+          fontFamily: 'var(--font-body)', fontSize: 11, fontWeight: 600,
+          letterSpacing: '0.1em', textTransform: 'uppercase',
+          color: '#FFFFFF', opacity: onServicePage || open ? 1 : 0.82,
+          transition: 'opacity 0.2s', padding: 0,
+        }}
+      >
+        {t(label)}
+        <svg width="8" height="5" viewBox="0 0 9 6" fill="none" aria-hidden="true"
+          style={{ transition: 'transform 0.2s', transform: open ? 'rotate(180deg)' : 'none', opacity: 0.7 }}>
+          <path d="M1 1.25 4.5 4.75 8 1.25" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </button>
+
+      {open && (
+        <div
+          role="menu"
+          className="services-menu"
+          style={{
+            position: 'absolute', top: 'calc(100% + 14px)', left: '50%', transform: 'translateX(-50%)',
+            zIndex: 200, width: 'min(92vw, 560px)',
+            padding: 10,
+            borderRadius: 14,
+            background: 'var(--surface-2)',
+            border: '1px solid rgba(255,255,255,0.14)',
+            boxShadow: '0 24px 60px rgba(0,0,0,0.75)',
+            display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2,
+          }}
+        >
+          {serviceCatalog.map((svc) => {
+            const page = `service-${svc.slug}` as Page
+            const active = current === page
+            return (
+              <button
+                key={svc.slug}
+                role="menuitem"
+                onClick={() => go(page)}
+                style={{
+                  textAlign: 'left', cursor: 'pointer',
+                  background: active ? 'rgba(255,255,255,0.07)' : 'none',
+                  border: 'none', borderRadius: 9, padding: '11px 13px',
+                  transition: 'background 0.15s',
+                }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.07)' }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = active ? 'rgba(255,255,255,0.07)' : 'transparent' }}
+              >
+                <span style={{
+                  display: 'block', fontFamily: 'var(--font-body)', fontSize: 12.5,
+                  fontWeight: 700, color: '#FFFFFF', marginBottom: 3, letterSpacing: '0.01em',
+                }}>{t(svc.title)}</span>
+                <span style={{ display: 'block', fontSize: 11.5, color: 'rgba(255,255,255,0.55)', lineHeight: 1.45 }}>
+                  {t(svc.tagline)}
+                </span>
+              </button>
+            )
+          })}
+
+          <button
+            role="menuitem"
+            onClick={() => go('services')}
+            style={{
+              gridColumn: '1 / -1', marginTop: 4,
+              textAlign: 'center', cursor: 'pointer',
+              background: 'none', border: 'none', borderTop: '1px solid rgba(255,255,255,0.1)',
+              padding: '13px 0 6px',
+              fontFamily: 'var(--font-body)', fontSize: 10.5, fontWeight: 700,
+              letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold)',
+            }}
+          >
+            {t('See all services')}
+          </button>
+        </div>
+      )}
+    </div>
   )
 }

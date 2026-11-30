@@ -17,6 +17,21 @@ export const routes = {
   about: { path: '/about', title: 'About Us', chrome: 'site' },
   contact: { path: '/contact', title: 'Contact', chrome: 'site' },
   confirmation: { path: '/booking/confirmed', title: 'Booking Confirmed', chrome: 'site' },
+  // One route per service, all rendering `pages/ServiceDetail.tsx`, which
+  // reads the current page to decide which service it is showing. The same
+  // shape the admin console uses below: this router matches exact paths, so
+  // a parameterised `/services/:slug` would mean replacing it.
+  'service-airport-transfer': { path: '/services/airport-transfer', title: 'Airport Transfer', chrome: 'site' },
+  'service-city-tour': { path: '/services/city-tour', title: 'City Tour', chrome: 'site' },
+  'service-summit-conference': { path: '/services/summit-conference', title: 'Summit & Conference', chrome: 'site' },
+  'service-expat-transport': { path: '/services/expat-transport', title: 'Expat Transport', chrome: 'site' },
+  'service-executive-corporate': { path: '/services/executive-corporate', title: 'Executive & Corporate', chrome: 'site' },
+  'service-tours-experiences': { path: '/services/tours-experiences', title: 'Tours & Experiences', chrome: 'site' },
+  'service-point-to-point': { path: '/services/point-to-point', title: 'Point-to-Point Transfers', chrome: 'site' },
+  'service-hourly-service': { path: '/services/hourly-service', title: 'Hourly Service', chrome: 'site' },
+  'service-diplomatic-embassy': { path: '/services/diplomatic-embassy', title: 'Diplomatic & Embassy', chrome: 'site' },
+  'service-wedding': { path: '/services/wedding', title: 'Wedding', chrome: 'site' },
+  'service-prom': { path: '/services/prom', title: 'Prom', chrome: 'site' },
   'admin-login': { path: '/admin/login', title: 'Admin Sign In', chrome: 'bare' },
   // Admin console: one route per section, so the back button, refresh and
   // shared links all land on the right screen. All render AdminDashboard.
