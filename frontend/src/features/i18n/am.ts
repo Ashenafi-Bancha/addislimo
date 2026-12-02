@@ -905,6 +905,11 @@ export const am: Record<string, string> = {
   'Prom and graduation nights, arranged by parents and driven by vetted chauffeurs. Fixed pick-up and return times, so everyone knows when the evening ends.':
     'የፕሮምና የምረቃ ምሽቶች፣ በወላጆች ተዘጋጅተው በተረጋገጡ ሹፌሮች ይነዳሉ። ቋሚ የመውሰጃና የመመለሻ ሰዓት፣ ምሽቱ መቼ እንደሚያልቅ ሁሉም እንዲያውቅ።',
 
+  /* ── Fleet cards ── */
+  'Book this vehicle': 'ይህን ተሽከርካሪ ያስይዙ',
+  'The highest specification we run, for delegations and VIP arrivals.':
+    'የምናንቀሳቅሰው ከፍተኛ ደረጃ ያለው ተሽከርካሪ፣ ለልዑካንና ለከፍተኛ እንግዶች።',
+
   /* ── Contact ── */
   'Contact Addis Limo': 'አዲስ ሊሞን ያግኙ',
   'Talk to us': 'ያነጋግሩን',

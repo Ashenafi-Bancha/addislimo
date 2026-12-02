@@ -3,13 +3,12 @@ import { contact } from '@/config/site'
 /**
  * The trust strip that sits directly under the home hero.
  *
- * The figures are rounded claims requested by the client, but they are
- * checked against the catalogue rather than taken on trust: it holds 11
- * services (`data/service-catalog.ts`) and 69 destinations
- * (`data/destinations.ts`). "70+" used to sit one entry ahead of what the
- * site actually lists, which is the kind of small overstatement a visitor can
- * disprove by counting the cards, so it now says "69". Raise it when the
- * catalogue does.
+ * No counts. It used to lead with "10+ services" and a destination tally, and
+ * the tally had already drifted once — it read "70+" against a catalogue of
+ * 69, which is exactly the kind of small overstatement a visitor can disprove
+ * by counting the cards on the next page. The client asked for the numbers to
+ * go, and what replaced them says more: a claim about the service rather than
+ * a figure inviting arithmetic.
  */
 
 export interface TrustBadge {
@@ -24,14 +23,14 @@ export interface TrustBadge {
 export const trustBadges: TrustBadge[] = [
   {
     icon: '◈',
-    value: '10+',
-    label: 'Services',
+    value: 'Complete',
+    label: 'Service Range',
     desc: 'Airport, corporate, summit, expat, events and city transfers.',
   },
   {
     icon: '◉',
-    value: '69',
-    label: 'Curated Experiences',
+    value: 'Curated',
+    label: 'Experiences',
     desc: 'Museums, parks, hiking, markets, malls and cultural dining.',
   },
   {

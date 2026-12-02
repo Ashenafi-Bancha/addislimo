@@ -5,10 +5,12 @@ import { useReveal } from '@/hooks/useReveal'
 /**
  * Counts a headline figure up when it first comes into view.
  *
- * The figures on the site are written as display strings ("70+", "10+",
- * "24 / 7", "Vetted"), so anything that does not start with a number is
- * rendered untouched, and whatever follows the number ("+") is kept. A
- * reader who prefers less motion sees the final value immediately.
+ * The strip's values are display strings, and most of them are now words
+ * rather than figures ("Complete", "Curated", "Vetted") since the counts were
+ * taken off the site. Anything that does not start with a number is rendered
+ * untouched, and whatever follows a number is kept, which is what still
+ * animates "24 / 7". A reader who prefers less motion sees the final value
+ * immediately.
  */
 export default function CountUp({ value, duration = 1100 }: { value: string; duration?: number }) {
   const { ref, visible } = useReveal<HTMLSpanElement>()

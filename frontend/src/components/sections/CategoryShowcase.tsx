@@ -2,7 +2,7 @@ import type { Page } from '@/app/routes'
 import Reveal from '@/components/ui/Reveal'
 import { categories, type Category } from '@/data/destinations'
 import { useContent } from '@/features/cms'
-import { t, tf } from '@/features/i18n'
+import { t } from '@/features/i18n'
 
 interface CategoryShowcaseProps {
   /** Which categories to show. Omit for all of them. */
@@ -15,11 +15,16 @@ interface CategoryShowcaseProps {
 }
 
 /**
- * What there is to see, by category, with a live count.
+ * What there is to see, by category.
  *
- * The counts come from the catalogue rather than being typed in, so they
- * cannot drift the way the "70+" on the trust strip did — a category that
- * loses its last entry disappears instead of advertising nothing.
+ * It used to lead with a count per category. The client asked for the numbers
+ * to go, and they were the weakest part of it: a figure invites arithmetic —
+ * a reader who counts eighteen museums and finds seventeen has been given a
+ * reason to doubt everything else on the page. The categories carry
+ * themselves.
+ *
+ * An empty category is still dropped, which is the one thing the count was
+ * genuinely useful for: a tab advertising nothing is worse than no tab.
  *
  * Used on the home page and on the Tours & Experiences service page, which is
  * why it takes its heading as a prop rather than owning one.
@@ -56,7 +61,7 @@ export default function CategoryShowcase({
               margin: '0 0 28px',
             }}
           >
-            {title ? t(title) : tf('{n} places across the city.', { n: destinations.length })}
+            {t(title ?? 'Across the city.')}
           </h2>
         </Reveal>
 
@@ -86,19 +91,13 @@ export default function CategoryShowcase({
                     style={{
                       display: 'block',
                       fontFamily: 'var(--font-display)',
-                      fontSize: 27,
-                      fontWeight: 700,
-                      background: 'var(--gold-gradient-h)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text',
-                      marginBottom: 4,
-                      lineHeight: 1,
+                      fontSize: 18,
+                      fontWeight: 600,
+                      color: '#FFFFFF',
+                      marginBottom: 5,
+                      lineHeight: 1.25,
                     }}
                   >
-                    {n}
-                  </span>
-                  <span style={{ display: 'block', fontSize: 14, color: '#FFFFFF', fontWeight: 600, marginBottom: 3 }}>
                     {t(labelFor(cat))}
                   </span>
                   <span style={{ display: 'block', fontSize: 11.5, color: 'rgba(255,255,255,0.48)' }}>

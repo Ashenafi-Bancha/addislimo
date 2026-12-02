@@ -176,7 +176,8 @@ export const contentGroups: ContentGroup[] = [
   {
     key: 'fleet',
     title: 'Fleet',
-    description: 'The vehicle cards under "Our Fleet".',
+    description:
+      'The vehicle cards under "Our Fleet". Each one books its own class, so the card and the booking form cannot show different vehicles.',
     area: 'Home page',
     page: 'home',
     kind: 'collection',
@@ -185,8 +186,15 @@ export const contentGroups: ContentGroup[] = [
     itemImageKey: 'img',
     fields: [
       { key: 'name', label: 'Name', type: 'text' },
+      {
+        key: 'id',
+        label: 'Books this class',
+        type: 'text',
+        hint: 'sedan, suv, luxury or van. This is what the booking form pre-selects.',
+      },
       { key: 'capacity', label: 'Passengers', type: 'text', placeholder: '1–3' },
       { key: 'luggage', label: 'Luggage', type: 'text', placeholder: '2 bags' },
+      { key: 'note', label: 'Suits', type: 'text', placeholder: 'Premium comfort', hint: 'Three or four words, shown over the photograph.' },
       { key: 'desc', label: 'Description', type: 'textarea', full: true },
       { key: 'img', label: 'Photograph', type: 'image', full: true },
     ],

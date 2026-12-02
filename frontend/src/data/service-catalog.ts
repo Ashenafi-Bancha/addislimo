@@ -116,7 +116,7 @@ export const serviceCatalog: CatalogService[] = [
     serviceId: 'city-tour',
     title: 'Tours & Experiences',
     intro:
-      'Sixty-nine places across the city, from Lucy at the National Museum to coffee at Tomoca. Choose what you want to see and we handle the route, the timing and the waiting.',
+      'From Lucy at the National Museum to coffee at Tomoca, by way of the parks, the markets and the hills above the city. Choose what you want to see and we handle the route, the timing and the waiting.',
     tagline: 'Museums, parks, hiking, markets, food.',
     img: 'https://images.unsplash.com/photo-1771350386143-20e64673331e?w=800&h=500&fit=crop&auto=format',
     features: ['Museums & historical landmarks', 'Parks & hiking', 'Authentic shopping & malls', 'Family activities', 'Architecture & entertainment', 'Cultural restaurants, food & drink'],

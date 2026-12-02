@@ -52,12 +52,21 @@ export interface VehicleOption {
   note: string
 }
 
-/** A fleet card on the marketing pages. */
+/**
+ * A fleet card on the marketing pages.
+ *
+ * `id` is the class a visitor books when they choose this card, which is what
+ * ties the showcase to the wizard: the site used to show three vehicles while
+ * the wizard sold four, so the most expensive class was invisible.
+ */
 export interface Vehicle {
+  id: VehicleClassId
   name: string
   capacity: string
   luggage: string
   desc: string
+  /** What it suits, in three or four words. */
+  note: string
   img: string
 }
 

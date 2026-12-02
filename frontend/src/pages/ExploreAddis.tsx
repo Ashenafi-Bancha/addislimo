@@ -84,7 +84,7 @@ export default function ExploreAddis({ navigate }: Props) {
       {/* Destinations grid */}
       <section style={{ padding: '56px 32px', maxWidth: 1280, margin: '0 auto' }}>
         <p style={{ color: 'rgba(255,255,255,0.70)', fontSize: 13, marginBottom: 32 }}>
-          {tf(filtered.length === 1 ? '{n} experience' : '{n} experiences', { n: filtered.length })} {t('· Private chauffeur available for all destinations')}
+          {t('Private chauffeur available for all destinations')}
         </p>
         <div className="destination-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 18 }}>
           {filtered.map((d, i) => {

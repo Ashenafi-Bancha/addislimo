@@ -1,4 +1,5 @@
-import type { ServiceOption, VehicleOption } from '@/types'
+import { fleet } from '@/data/fleet'
+import type { ServiceOption, VehicleClassId, VehicleOption } from '@/types'
 
 /**
  * Options offered by the five-step booking wizard.
@@ -22,9 +23,29 @@ export const serviceOptions: ServiceOption[] = [
   { id: 'prom', label: 'Prom', desc: 'Prom and graduation night transport' },
 ]
 
-export const vehicleOptions: VehicleOption[] = [
-  { id: 'sedan', label: 'Executive Sedan', capacity: '1–3', img: '🚗', note: 'Premium comfort' },
-  { id: 'suv', label: 'Premium SUV', capacity: '1–4', img: '🚙', note: 'Spacious & commanding' },
-  { id: 'luxury', label: 'Luxury SUV', capacity: '1–4', img: '🚙', note: 'Top-tier comfort' },
-  { id: 'van', label: 'Business Van', capacity: '5–7', img: '🚐', note: 'Groups & delegations' },
-]
+/**
+ * The classes in step 4, read from the fleet rather than listed again.
+ *
+ * These two lists described the same four vehicles in two places, and drifted:
+ * the fleet showed three while this sold four, so the Luxury SUV was bookable
+ * and invisible. Deriving one from the other means a vehicle cannot be added
+ * to the showcase without becoming bookable, or the reverse.
+ *
+ * The emoji are a stand-in until the client supplies photography; the fleet's
+ * own images are framed for a wide card and would be cropped to nothing in a
+ * choice tile.
+ */
+const CLASS_EMOJI: Record<VehicleClassId, string> = {
+  sedan: '🚗',
+  suv: '🚙',
+  luxury: '🚙',
+  van: '🚐',
+}
+
+export const vehicleOptions: VehicleOption[] = fleet.map((v) => ({
+  id: v.id,
+  label: v.name,
+  capacity: v.capacity,
+  img: CLASS_EMOJI[v.id] ?? '🚗',
+  note: v.note,
+}))
