@@ -107,7 +107,7 @@ export default function PlaceTabs({ eyebrow, title, accent, groups, serviceId, n
                     role="tab"
                     aria-selected={on}
                     onClick={() => setActiveId(group.id)}
-                    className="press"
+                    className="press tab-pill"
                     style={{
                       background: on ? 'var(--gold-gradient)' : 'transparent',
                       color: on ? 'var(--ink)' : 'rgba(255,255,255,0.78)',
@@ -138,7 +138,8 @@ export default function PlaceTabs({ eyebrow, title, accent, groups, serviceId, n
         </Reveal>
 
         <div
-          className="place-grid"
+          key={active.id}
+          className="place-grid panel-swap"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}
         >
           {active.places.map((name, i) => (
@@ -182,18 +183,13 @@ function PlaceCard({
         <div style={{ ...cardTopRule(tilt.active), zIndex: 2 }} />
 
         {detail?.img ? (
-          <div style={{ height: 160, overflow: 'hidden', background: 'var(--surface)' }}>
+          <div className="img-frame" style={{ height: 160, overflow: 'hidden', background: 'var(--surface)' }}>
             <img
               src={detail.img}
               alt={name}
               loading="lazy"
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                transition: 'transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
-                transform: tilt.active ? 'scale(1.06)' : 'scale(1)',
-              }}
+              className="img-zoom"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             />
           </div>
         ) : (
@@ -239,7 +235,7 @@ function PlaceCard({
           </p>
           <button
             onClick={onBook}
-            className="shine shine-dark press"
+            className="shine shine-dark press cta-glow arrow-host"
             style={bookButton}
           >
             {t('Book a Ride')}

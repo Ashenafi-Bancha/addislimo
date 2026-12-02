@@ -548,7 +548,7 @@ export const amAdmin: Record<string, string> = {
   Fleet: 'ተሽከርካሪዎች',
   'The vehicle cards under "Our Fleet".': 'ከ“ተሽከርካሪዎቻችን” ስር ያሉት የተሽከርካሪ ካርዶች።',
   'Partner Logos': 'የአጋሮች አርማዎች',
-  'The two scrolling rows under "Trusted by". A partner without a logo shows its initials.':
+  'The two scrolling rows under "Our partners". A partner without a logo shows its initials.':
     'ከ“የሚያምኑን” ስር ያሉት ሁለቱ ተንሸራታች ረድፎች። አርማ የሌለው አጋር የስሙን የመጀመሪያ ፊደላት ያሳያል።',
   'Top row': 'የላይኛው ረድፍ',
   'Bottom row': 'የታችኛው ረድፍ',

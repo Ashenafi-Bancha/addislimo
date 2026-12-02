@@ -146,8 +146,8 @@ export const contentDefaults: SiteContent = {
     fleetEyebrow: 'Our Fleet',
     fleetTitle: 'Travel in the',
     fleetTitleAccent: 'Right Vehicle.',
-    partnersEyebrow: 'Our Partners',
-    partnersTitle: 'Trusted by.',
+    partnersEyebrow: 'Who we work with',
+    partnersTitle: 'Our partners.',
     passengerTitle: 'Book Your\nPremium Journey',
     passengerText:
       'Airport transfers, corporate travel, city tours. Book now and experience Addis Ababa at its finest.',

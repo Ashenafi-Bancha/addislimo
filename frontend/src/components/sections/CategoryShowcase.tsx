@@ -68,6 +68,7 @@ export default function CategoryShowcase({
               <Reveal key={cat} variant="lift" index={i % 6}>
                 <button
                   onClick={() => navigate('explore')}
+                  className="lift arrow-host"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -77,16 +78,9 @@ export default function CategoryShowcase({
                     borderRadius: 12,
                     background: 'var(--surface)',
                     border: '1px solid rgba(255,255,255,0.09)',
-                    transition: 'border-color 0.2s, transform 0.2s',
                   }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.borderColor = 'var(--gold-muted)'
-                    e.currentTarget.style.transform = 'translateY(-3px)'
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(255,255,255,0.09)'
-                    e.currentTarget.style.transform = 'translateY(0)'
-                  }}
+                  onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--gold-muted)' }}
+                  onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(255,255,255,0.09)' }}
                 >
                   <span
                     style={{
@@ -108,7 +102,7 @@ export default function CategoryShowcase({
                     {t(labelFor(cat))}
                   </span>
                   <span style={{ display: 'block', fontSize: 11.5, color: 'rgba(255,255,255,0.48)' }}>
-                    {t('See them all →')}
+                    {t('See them all')} <span className="arrow-slide">→</span>
                   </span>
                 </button>
               </Reveal>

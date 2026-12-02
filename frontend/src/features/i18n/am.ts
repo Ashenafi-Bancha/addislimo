@@ -115,7 +115,8 @@ export const am: Record<string, string> = {
   'Travel in the': 'በትክክለኛው',
   'Right Vehicle.': 'ተሽከርካሪ ይጓዙ።',
   'Our Partners': 'አጋሮቻችን',
-  'Trusted by.': 'የሚያምኑን።',
+  'Our partners.': 'አጋሮቻችን።',
+  'Who we work with': 'አብረውን የሚሠሩ',
   'Book Your\nPremium Journey': 'ፕሪሚየም ጉዞዎን\nይያዙ',
   'Airport transfers, corporate travel, city tours. Book now and experience Addis Ababa at its finest.':
     'የአውሮፕላን ማረፊያ ትራንስፖርት፣ የድርጅት ጉዞ፣ የከተማ ጉብኝት። አሁን ይያዙና አዲስ አበባን በምርጥ ገጽታዋ ይመልከቱ።',

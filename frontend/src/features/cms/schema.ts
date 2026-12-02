@@ -194,7 +194,7 @@ export const contentGroups: ContentGroup[] = [
   {
     key: 'partner_logos',
     title: 'Partner Logos',
-    description: 'The two scrolling rows under "Trusted by". A partner without a logo shows its initials.',
+    description: 'The two scrolling rows under "Our partners". A partner without a logo shows its initials.',
     area: 'Home page',
     page: 'home',
     kind: 'singleton',

@@ -68,6 +68,27 @@
   --ivory-muted: rgba(255,255,255,0.62);
   --muted:       rgba(255,255,255,0.40);
 
+  /* Motion.
+     One vocabulary of curves and durations, so a button, a card and a page
+     feel like the same object moving rather than three different websites.
+
+     `--ease-out` is the house curve: fast departure, long settle, nothing
+     bounces. `--ease-expo` has a longer tail for large things, where a short
+     settle reads as abrupt. `--ease-spring` overshoots a little and is only
+     for small controls a finger is on — a card that overshoots looks loose.
+
+     Durations are deliberately few. Anything a reader is waiting on is fast;
+     anything they are watching can take its time. */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --dur-fast:  160ms;
+  --dur-base:  280ms;
+  --dur-slow:  620ms;
+  --dur-reveal: 900ms;
+
   --radius-pill: 50px;
 
   /* Header geometry. The header is fixed, so every page clears it with

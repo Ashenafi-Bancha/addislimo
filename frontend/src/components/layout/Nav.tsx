@@ -240,7 +240,7 @@ function ServicesMenu({
       {open && (
         <div
           role="menu"
-          className="services-menu"
+          className="services-menu menu-pop"
           style={{
             position: 'absolute', top: 'calc(100% + 14px)', left: '50%', transform: 'translateX(-50%)',
             zIndex: 200, width: 'min(92vw, 560px)',
@@ -252,15 +252,17 @@ function ServicesMenu({
             display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 2,
           }}
         >
-          {serviceCatalog.map((svc) => {
+          {serviceCatalog.map((svc, i) => {
             const page = `service-${svc.slug}` as Page
             const active = current === page
             return (
               <button
                 key={svc.slug}
                 role="menuitem"
+                className="stagger-in arrow-host"
                 onClick={() => go(page)}
                 style={{
+                  ['--stagger-index' as string]: i,
                   textAlign: 'left', cursor: 'pointer',
                   background: active ? 'rgba(255,255,255,0.07)' : 'none',
                   border: 'none', borderRadius: 9, padding: '11px 13px',
