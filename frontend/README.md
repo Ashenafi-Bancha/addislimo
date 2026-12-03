@@ -105,8 +105,10 @@ Things that are deliberately unfinished, waiting on the client:
   the client supplied names only, so the descriptions were written here and
   need a review pass with them. See [`../docs/CLIENT-BRIEF.md`](../docs/CLIENT-BRIEF.md).
 - Social links point at bare domains.
-- Some partner logos hot-link to Clearbit; they fall back to a monogram when
-  the request fails.
+- Five partner logos are missing: African Union, Hilton, Radisson Blu, UN ECA
+  and Hyatt. They used to hot-link logo.clearbit.com, which has shut down, so
+  the cards show the partner's initials. See `docs/IMAGE-BRIEF` for what to
+  supply, and get permission for each mark.
 - Fleet photography is Unsplash placeholder imagery.
 - Destination photography is the client's own for 41 of the 69 cards, through
   `data/place-photos.ts`, which reads `assets/images/places/` and matches by
@@ -114,17 +116,19 @@ Things that are deliberately unfinished, waiting on the client:
   restaurant entries, still on the category pool. Adding one is: drop the
   file in that folder, add its name to the table.
 - Vehicle classes in the booking wizard use emoji instead of photos.
-- A submitted booking is not stored anywhere. The confirmation screen hands
-  it to WhatsApp, the reader's mail app or the phone, whichever the client has
-  a number for (`features/booking/request.ts`). It becomes `POST /bookings`
-  when the backend lands, with these channels kept as the fallback.
-- The admin console runs on seed data in memory: edits, additions and
-  deletions last until the page is reloaded. Its sign-in is a UI gate with one
-  prototype account (`admin@addislimo.com` / `admin@2026`), which the UI never
-  displays. It is not an authentication system.
-- Website Content edits are saved in the admin's browser only. Visitors see
-  them after **Export** and a commit of the file to
-  `src/features/cms/published.json`, or once the backend stores them.
+- A submitted booking goes to `POST /bookings` when `VITE_API_URL` is set.
+  Without one — which is the deployed build today — the confirmation screen
+  hands it to WhatsApp, the reader's mail app or the phone, whichever the
+  client has a number for. The screen says which of the two happened.
+- The admin console reads and writes the API when `VITE_API_URL` is set, with
+  a real session: scrypt, an httpOnly cookie and per-account lockout. Without
+  one it falls back to seed data in memory and a sign-in that is a UI gate
+  with one prototype account readable in the bundle. That fallback exists so
+  the console is reachable in the deployed build; it is not authentication.
+- Website Content edits publish to the server when `VITE_API_URL` is set, so
+  every visitor sees them. Without one they are saved in the admin's browser
+  only, and reach visitors through **Export** and a commit of
+  `src/features/cms/published.json`.
 
 ## Admin console
 

@@ -37,6 +37,22 @@ if (!hasDatabase) {
 
   const ADMIN = { email: 'test-admin@addislimo.test', password: 'test-password-1234' }
 
+  /**
+   * A pickup time in the future, as the API insists on.
+   *
+   * These dates were written as literals — '2026-12-01T09:00:00+03:00' — and
+   * the suite passed until the calendar reached that day, at which point the
+   * booking was in the past, creation returned 400, and every dispatch test
+   * that needed that booking failed with it. A test that breaks because time
+   * passed is testing the clock.
+   */
+  const soon = (days = 14, hour = 9): string => {
+    const d = new Date()
+    d.setDate(d.getDate() + days)
+    d.setHours(hour, 0, 0, 0)
+    return d.toISOString()
+  }
+
   /** fetch with the session cookie attached, and JSON in and out. */
   async function call(
     method: string,
@@ -107,7 +123,7 @@ if (!hasDatabase) {
         serviceId: 'airport',
         vehicleClassId: 'luxury',
         passengers: 2,
-        scheduledAt: '2026-12-01T09:00:00+03:00',
+        scheduledAt: soon(),
       })
       assert.equal(status, 200)
       assert.equal(body.amount, 5440)
@@ -121,7 +137,7 @@ if (!hasDatabase) {
         serviceId: 'airport',
         pickup: 'Bole International Airport',
         destination: 'Sheraton Addis',
-        scheduledAt: '2026-12-01T09:00:00+03:00',
+        scheduledAt: soon(),
         passengers: 2,
         luggage: 2,
         vehicleClass: 'luxury',
@@ -335,7 +351,7 @@ if (!hasDatabase) {
         serviceId: 'airport',
         pickup: 'A',
         destination: 'B',
-        scheduledAt: '2026-12-02T09:00:00+03:00',
+        scheduledAt: soon(15),
         passengers: 2,
         vehicleClass: 'luxury',
       })

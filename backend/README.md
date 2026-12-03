@@ -182,6 +182,7 @@ see is stated on screen rather than hidden.
 | Confirmation | "We have your request" | "Send us your request" |
 | Admin sign-in | `POST /auth/login`, scrypt, httpOnly cookie | the prototype gate, one hard-coded account |
 | Admin data | loaded from here, writes go back | seed data, resets on reload |
+| Website content | published here, every visitor sees it | saved in one browser, exported and committed |
 
 The three seams: `features/booking/submit.ts` chooses how a booking travels,
 `features/admin/session.ts` chooses what sign-in means, and

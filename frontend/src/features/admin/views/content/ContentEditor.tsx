@@ -1,6 +1,6 @@
 import { useMemo, useState, type ReactNode } from 'react'
 import { hrefFor } from '@/app/routes'
-import { contentActions, useAllContent, type ContentKey, type SiteContent } from '@/features/cms'
+import { contentActions, contentIsShared, useAllContent, type ContentKey, type SiteContent } from '@/features/cms'
 import { blankItem, type ContentGroup } from '@/features/cms/schema'
 import { plural } from '../../format'
 import { notify } from '../../store'
@@ -46,19 +46,31 @@ export default function ContentEditor({ group, onBack }: ContentEditorProps) {
   const dirty = useMemo(() => JSON.stringify(draft) !== JSON.stringify(saved), [draft, saved])
   const edited = contentActions.isEdited(group.key)
 
-  const save = () => {
-    const result = contentActions.save(group.key, trimStrings(draft) as SiteContent[ContentKey])
-    if (result.ok) {
-      setDraft(trimStrings(draft))
-      notify(tf('{name} saved', { name: title }), 'good')
-    } else {
-      notify(t(result.error), 'critical')
+  const [saving, setSaving] = useState(false)
+
+  const save = async () => {
+    setSaving(true)
+    try {
+      const result = await contentActions.save(group.key, trimStrings(draft) as SiteContent[ContentKey])
+      if (result.ok) {
+        setDraft(trimStrings(draft))
+        notify(
+          contentIsShared
+            ? tf('{name} saved and live on the site', { name: title })
+            : tf('{name} saved', { name: title }),
+          'good',
+        )
+      } else {
+        notify(t(result.error), 'critical')
+      }
+    } finally {
+      setSaving(false)
     }
   }
 
-  const reset = () => {
-    const result = contentActions.reset(group.key)
+  const reset = async () => {
     setConfirmReset(false)
+    const result = await contentActions.reset(group.key)
     if (!result.ok) return notify(t(result.error), 'critical')
     notify(tf('{name} restored', { name: title }), 'neutral')
     onBack()
@@ -94,9 +106,14 @@ export default function ContentEditor({ group, onBack }: ContentEditorProps) {
             <Icon name="external" size={15} />
             {t('View on site')}
           </a>
-          <button onClick={save} disabled={!dirty} className="admin-btn" style={{ ...buttonPrimary, opacity: dirty ? 1 : 0.45, cursor: dirty ? 'pointer' : 'default' }}>
+          <button
+            onClick={() => void save()}
+            disabled={!dirty || saving}
+            className="admin-btn"
+            style={{ ...buttonPrimary, opacity: dirty && !saving ? 1 : 0.45, cursor: dirty && !saving ? 'pointer' : 'default' }}
+          >
             <Icon name="check" size={15} strokeWidth={2} />
-            {t('Save')}
+            {saving ? t('Saving…') : t('Save')}
           </button>
         </div>
       </div>
@@ -133,7 +150,7 @@ export default function ContentEditor({ group, onBack }: ContentEditorProps) {
         open={confirmReset}
         title={tf('Restore {name}?', { name: title })}
         confirmLabel={t('Restore original')}
-        onConfirm={reset}
+        onConfirm={() => void reset()}
         onClose={() => setConfirmReset(false)}
       >
         {t('Your saved edits to this section are removed, and the website shows its original content again.')}
