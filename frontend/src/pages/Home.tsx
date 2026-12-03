@@ -193,7 +193,7 @@ export default function Home({ navigate }: HomeProps) {
               vehicle={v}
               index={i}
               onBook={() => {
-                setBookingIntent({ vehicleClass: v.id })
+                setBookingIntent({ vehicleClass: v.classId })
                 navigate('booking')
               }}
             />

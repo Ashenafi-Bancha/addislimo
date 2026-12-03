@@ -23,7 +23,13 @@ export type ServiceId =
   | 'wedding'
   | 'prom'
 
-export type VehicleClassId = 'sedan' | 'suv' | 'luxury' | 'van'
+export type VehicleClassId =
+  | 'sedan'
+  | 'suv'
+  | 'luxury'
+  | 'van'
+  | 'limousine'
+  | 'coach'
 
 export type BookingStatus =
   | 'Pending'
@@ -55,12 +61,18 @@ export interface VehicleOption {
 /**
  * A fleet card on the marketing pages.
  *
- * `id` is the class a visitor books when they choose this card, which is what
- * ties the showcase to the wizard: the site used to show three vehicles while
+ * `classId` is what a visitor books when they choose this card, which is what
+ * ties the showcase to the wizard: the site once showed three vehicles while
  * the wizard sold four, so the most expensive class was invisible.
+ *
+ * A card is one car; a class is one price. Several cards share a class, which
+ * is why the two ids are separate.
  */
 export interface Vehicle {
-  id: VehicleClassId
+  /** This car's own id, e.g. `land-cruiser-prado`. */
+  id: string
+  /** The class it books, and is priced as. */
+  classId: VehicleClassId
   name: string
   capacity: string
   luggage: string

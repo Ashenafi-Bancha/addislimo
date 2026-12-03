@@ -160,19 +160,49 @@ export const am: Record<string, string> = {
   'Elegant transport for weddings, prom and graduation nights.':
     'ለሠርግ፣ ለፕሮምና ለምረቃ ምሽቶች የተዋበ ትራንስፖርት።',
 
-  /* ── Fleet ── */
+  /* ── Fleet: the six bookable classes ── */
   'Executive Sedan': 'ኤክዚኪዩቲቭ ሴዳን',
   'Premium SUV': 'ፕሪሚየም SUV',
   'Luxury SUV': 'የቅንጦት SUV',
   'Business Van': 'የሥራ ቫን',
+  'Stretch Limousine': 'ስትሬች ሊሞዚን',
+  Coach: 'አውቶብስ',
   '2 bags': '2 ሻንጣ',
   '3 bags': '3 ሻንጣ',
   '5+ bags': '5+ ሻንጣ',
-  'Premium comfort for executives and couples.': 'ለሥራ ኃላፊዎችና ለጥንዶች ፕሪሚየም ምቾት።',
-  'Spacious and commanding for families and small groups.':
-    'ለቤተሰቦችና ለአነስተኛ ቡድኖች ሰፊና ግርማ ያለው።',
-  'Ideal for delegations, groups and conference transfers.':
-    'ለልዑካን፣ ለቡድኖችና ለስብሰባ ትራንስፖርት ምቹ።',
+  'Hold storage': 'የሻንጣ ክፍል',
+
+  /* ── Fleet: the cars themselves ── */
+  'Mercedes-Benz S-Class': 'ሜርሴዲስ-ቤንዝ S-ክላስ',
+  'Toyota Land Cruiser': 'ቶዮታ ላንድ ክሩዘር',
+  'Land Cruiser Prado': 'ላንድ ክሩዘር ፕራዶ',
+  'Range Rover': 'ሬንጅ ሮቨር',
+  'Executive Signature SUV': 'ኤክዚኪዩቲቭ ሲግኔቸር SUV',
+  'Toyota Hiace': 'ቶዮታ ሃይስ',
+  'Toyota Coaster': 'ቶዮታ ኮስተር',
+  'Lincoln Stretch Limousine': 'ሊንከን ስትሬች ሊሞዚን',
+  'Chrysler 300 Limousine': 'ክራይስለር 300 ሊሞዚን',
+  'Hummer Limousine': 'ሃመር ሊሞዚን',
+  'The executive sedan: quiet, understated and the easiest car in the fleet to arrive in.':
+    'ኤክዚኪዩቲቭ ሴዳን፦ ጸጥ ያለ፣ ያልተጋነነና በተሽከርካሪዎቻችን ሁሉ ለመድረስ የቀለለው።',
+  'The vehicle Addis runs on, and the one that takes any road in the city without complaint.':
+    'አዲስ አበባ የምትሠራበት ተሽከርካሪ፤ በከተማዋ ውስጥ ማንኛውንም መንገድ ያለ ችግር ይወጣል።',
+  'A little lighter than the Land Cruiser, and just as sure on an unmade road out of town.':
+    'ከላንድ ክሩዘር ጥቂት ቀላል፤ ከከተማ ውጭ ባልተሠራ መንገድም እንዲያው አስተማማኝ።',
+  'The highest specification we run. For delegations, VIP arrivals and anyone who should be seen arriving.':
+    'የምናንቀሳቅሰው ከፍተኛ ደረጃ ያለው። ለልዑካን፣ ለከፍተኛ እንግዶችና ሲደርሱ መታየት ለሚገባቸው ሁሉ።',
+  'A full-size luxury SUV with the cabin of a lounge, for long days and longer meetings.':
+    'የሳሎን ያህል ሰፊ ውስጠኛ ክፍል ያለው ሙሉ መጠን የቅንጦት SUV፤ ለረጅም ቀናትና ለረጅም ስብሰባዎች።',
+  'The working van of the fleet: a family with luggage, or a delegation moving together.':
+    'የተሽከርካሪዎቻችን የሥራ ቫን፦ ሻንጣ ያለው ቤተሰብ፣ ወይም በአንድነት የሚንቀሳቀስ ልዑክ።',
+  'A coach for conference parties, wedding guests and tour groups that will not fit in vans.':
+    'በቫን ለማይሆኑ የስብሰባ ተሳታፊዎች፣ የሠርግ እንግዶችና የጉብኝት ቡድኖች አውቶብስ።',
+  'The classic stretch limousine, for a wedding party or an evening that should feel like one.':
+    'ክላሲክ ስትሬች ሊሞዚን፤ ለሠርግ ድግስ ወይም እንደ ሠርግ ሊሰማ ለሚገባው ምሽት።',
+  'A modern stretch with a lit interior, popular for weddings and graduation nights.':
+    'በመብራት የተዋበ ውስጠኛ ክፍል ያለው ዘመናዊ ስትሬች፤ ለሠርግና ለምረቃ ምሽቶች ተወዳጅ።',
+  'The largest car we run, and the one nobody at the venue misses arriving.':
+    'የምናንቀሳቅሰው ትልቁ መኪና፤ በአዳራሹ ያለ ማንም ሲደርስ የማያጣው።',
 
   /* ── Partner logos ── */
   'Luxury Hotel': 'የቅንጦት ሆቴል',
@@ -726,6 +756,8 @@ export const am: Record<string, string> = {
   'Spacious & commanding': 'ሰፊና ግርማ ያለው',
   'Top-tier comfort': 'ከፍተኛ ምቾት',
   'Groups & delegations': 'ቡድኖችና ልዑካን',
+  'Weddings & occasions': 'ሠርግና ልዩ አጋጣሚዎች',
+  'Large groups & tours': 'ትልልቅ ቡድኖችና ጉብኝቶች',
   'Where do we confirm?': 'የት እናረጋግጥልዎ?',
   'We reply by email, and by WhatsApp if you leave a number. Dispatch answers {hours}.':
     'በኢሜይል፣ ቁጥር ካስቀመጡም በዋትስአፕ እንመልሳለን። ስምሪት ክፍሉ {hours} ይመልሳል።',
@@ -907,8 +939,6 @@ export const am: Record<string, string> = {
 
   /* ── Fleet cards ── */
   'Book this vehicle': 'ይህን ተሽከርካሪ ያስይዙ',
-  'The highest specification we run, for delegations and VIP arrivals.':
-    'የምናንቀሳቅሰው ከፍተኛ ደረጃ ያለው ተሽከርካሪ፣ ለልዑካንና ለከፍተኛ እንግዶች።',
 
   /* ── Contact ── */
   'Contact Addis Limo': 'አዲስ ሊሞን ያግኙ',

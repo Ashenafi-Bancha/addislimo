@@ -35,11 +35,26 @@ const SERVICES = [
   ['prom', 'Prom', 'Prom and graduation night transport', 7500, 10],
 ] as const
 
+/**
+ * The classes, and what each multiplies the service's base fare by.
+ *
+ * The last two arrived with the client's fleet photographs: three stretch
+ * limousines and a twenty-seat Coaster that could be photographed but not
+ * booked, because the catalogue stopped at a seven-seat van. Their
+ * multipliers are the only invented numbers in this file and the client needs
+ * to confirm them before the site is public. The frontend's copy of the list,
+ * without the prices, is `frontend/src/data/vehicle-classes.ts`.
+ *
+ * This upserts, so adding a class here and running `pnpm seed` again adds it
+ * to a database that already holds the others.
+ */
 const VEHICLE_CLASSES = [
   ['sedan', 'Executive Sedan', '1–3', 'Premium comfort', '🚗', 1.0, 1, 3, 1],
   ['suv', 'Premium SUV', '1–4', 'Spacious & commanding', '🚙', 1.25, 1, 4, 2],
   ['luxury', 'Luxury SUV', '1–4', 'Top-tier comfort', '🚙', 1.6, 1, 4, 3],
   ['van', 'Business Van', '5–7', 'Groups & delegations', '🚐', 1.45, 5, 7, 4],
+  ['limousine', 'Stretch Limousine', '6–10', 'Weddings & occasions', '🚘', 2.2, 6, 10, 5],
+  ['coach', 'Coach', '15–28', 'Large groups & tours', '🚌', 1.9, 15, 28, 6],
 ] as const
 
 async function seedCatalogue(): Promise<void> {

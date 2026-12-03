@@ -187,10 +187,10 @@ export const contentGroups: ContentGroup[] = [
     fields: [
       { key: 'name', label: 'Name', type: 'text' },
       {
-        key: 'id',
+        key: 'classId',
         label: 'Books this class',
         type: 'text',
-        hint: 'sedan, suv, luxury or van. This is what the booking form pre-selects.',
+        hint: 'sedan, suv, luxury, van, limousine or coach. This is what the booking form pre-selects, and what the trip is priced against.',
       },
       { key: 'capacity', label: 'Passengers', type: 'text', placeholder: '1–3' },
       { key: 'luggage', label: 'Luggage', type: 'text', placeholder: '2 bags' },

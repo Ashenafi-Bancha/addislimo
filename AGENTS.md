@@ -147,7 +147,15 @@ Frontend:
 - Runtime: React 19 and React DOM 19
 - Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
 - Build tooling: Vite 8, TypeScript 5.7, `@vitejs/plugin-react`
-- Formatting: oxfmt (run from the workspace root)
+- Formatting: **do not run `pnpm format`.** The pinned oxfmt (0.2.0) drops the
+  separator inside inline type literals, turning `{ top: number; step: number }`
+  into `{ top: number step: number }` — 27 syntax errors across the workspace,
+  and the build stops. It also rewrites all 158 files from the codebase's
+  single quotes to double, and takes no configuration: there is no flag, no
+  `.oxfmtrc.json` and no `.prettierrc` it will read. Format by hand to match
+  the file you are in until the pin moves to a version that round-trips this
+  code. `.figma/make/format` calls the same script, so the harness hook is
+  the same hazard
 
 There is deliberately **no router library** — see `src/app/router.tsx`.
 

@@ -1,5 +1,5 @@
-import { fleet } from '@/data/fleet'
-import type { ServiceOption, VehicleClassId, VehicleOption } from '@/types'
+import { vehicleClasses } from '@/data/vehicle-classes'
+import type { ServiceOption, VehicleOption } from '@/types'
 
 /**
  * Options offered by the five-step booking wizard.
@@ -24,28 +24,18 @@ export const serviceOptions: ServiceOption[] = [
 ]
 
 /**
- * The classes in step 4, read from the fleet rather than listed again.
+ * The classes offered in step 4, read from the class list rather than listed
+ * again here.
  *
- * These two lists described the same four vehicles in two places, and drifted:
- * the fleet showed three while this sold four, so the Luxury SUV was bookable
- * and invisible. Deriving one from the other means a vehicle cannot be added
- * to the showcase without becoming bookable, or the reverse.
+ * It used to derive them from the fleet, back when one card meant one class.
+ * The client's photographs ended that: ten cars, several sharing a class, so
+ * deriving from the fleet would ask a customer to choose between two Land
+ * Cruisers at the same price. The class list is the one with the prices, so
+ * it is the one step 4 reads.
  *
- * The emoji are a stand-in until the client supplies photography; the fleet's
- * own images are framed for a wide card and would be cropped to nothing in a
- * choice tile.
+ * The emoji are a stand-in until the client supplies photography framed for a
+ * choice tile; the fleet's own images are cut for a wide card.
  */
-const CLASS_EMOJI: Record<VehicleClassId, string> = {
-  sedan: '🚗',
-  suv: '🚙',
-  luxury: '🚙',
-  van: '🚐',
-}
-
-export const vehicleOptions: VehicleOption[] = fleet.map((v) => ({
-  id: v.id,
-  label: v.name,
-  capacity: v.capacity,
-  img: CLASS_EMOJI[v.id] ?? '🚗',
-  note: v.note,
-}))
+export const vehicleOptions: VehicleOption[] = vehicleClasses.map(
+  ({ id, label, capacity, img, note }) => ({ id, label, capacity, img, note }),
+)
