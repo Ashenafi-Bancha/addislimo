@@ -1,3 +1,5 @@
+import promHero from '@/assets/images/services/prom.webp'
+import weddingHero from '@/assets/images/services/wedding.webp'
 import type { Page } from '@/app/routes'
 import type { Category } from './destinations'
 import type { ServiceId } from '@/types'
@@ -174,7 +176,7 @@ export const serviceCatalog: CatalogService[] = [
     intro:
       'The couple, the families and the guests, moved between venues on a day with no room for a car that is late. Decorated premium vehicles and a coordinator who holds the timings.',
     tagline: 'Elegant transport for the day that matters.',
-    img: 'https://images.unsplash.com/photo-1604560842632-bd795d8f1275?w=800&h=500&fit=crop&auto=format',
+    img: weddingHero,
     features: ['Bride and groom vehicle', 'Guest and family transfers', 'Decorated premium vehicles', 'Venue-to-venue coordination', 'Photography stops', 'Group scheduling'],
     page: 'booking',
     cta: 'Plan Wedding Transport',
@@ -187,7 +189,7 @@ export const serviceCatalog: CatalogService[] = [
     intro:
       'Prom and graduation nights, arranged by parents and driven by vetted chauffeurs. Fixed pick-up and return times, so everyone knows when the evening ends.',
     tagline: 'Arrive at prom in style.',
-    img: 'https://images.unsplash.com/photo-1630861412757-d9743d318312?w=800&h=500&fit=crop&auto=format',
+    img: promHero,
     features: ['Prom and graduation nights', 'Group bookings', 'Premium vehicle classes', 'Parent-arranged reservations', 'Fixed pick-up and return times', 'Vetted chauffeurs'],
     page: 'booking',
     cta: 'Book Prom Transport',
