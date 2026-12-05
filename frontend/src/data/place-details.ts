@@ -94,6 +94,20 @@ export const placeDetails: Record<string, PlaceDetail> = {
     area: 'Menelik II Avenue',
     desc: 'The Economic Commission for Africa’s conference centre.',
   },
+
+  /* ── Corporate. The venue list on the Corporate page names two of these
+     differently from the summit list above, because each follows the wording
+     of the client document section it came from. Both spellings are kept so
+     neither list has to be edited to match the other. ── */
+  'UN Economic Commission for Africa (UNECA)': {
+    area: 'Menelik II Avenue',
+    desc: 'The UNECA compound, on standing corporate and delegation cover.',
+  },
+  'All Major Hotels': {
+    area: 'Across Addis Ababa',
+    desc: 'Wherever your visitors are staying, on one corporate account.',
+    destination: 'Hotel to be confirmed',
+  },
   'Addis International Convention Center': {
     area: 'Central',
     desc: 'Large conferences, exhibitions and trade events.',

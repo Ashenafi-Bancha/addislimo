@@ -6,12 +6,23 @@ import { setBookingIntent } from '@/features/booking/intent'
 import { useContent } from '@/features/cms'
 import { t, tf } from '@/features/i18n'
 import { useTilt } from '@/hooks'
-import type { Vehicle } from '@/types'
+import type { ServiceId, Vehicle, VehicleClassId } from '@/types'
 
 interface FleetGridProps {
   navigate: (page: Page) => void
   /** Show only the first n cars. Omit for the whole fleet. */
   limit?: number
+  /**
+   * Show only the cars in these classes, in the order given. A wedding page
+   * wants the limousines and the guest coach, not the airport van.
+   */
+  classes?: VehicleClassId[]
+  /**
+   * The service a card books, where the page knows it. Choosing the Hummer on
+   * the wedding page says both things the wizard would otherwise ask: it is a
+   * wedding, and it is a limousine.
+   */
+  serviceId?: ServiceId
 }
 
 /**
@@ -23,9 +34,14 @@ interface FleetGridProps {
  * the fleet has already made once — the showcase and the booking wizard were
  * two lists of the same cars and drifted apart.
  */
-export default function FleetGrid({ navigate, limit }: FleetGridProps) {
+export default function FleetGrid({ navigate, limit, classes, serviceId }: FleetGridProps) {
   const fleet = useContent('fleet')
-  const shown = limit ? fleet.slice(0, limit) : fleet
+  // Grouped by class in the order asked for, so a wedding page leads with the
+  // limousines rather than with whatever the fleet happens to list first.
+  const picked = classes
+    ? classes.flatMap((id) => fleet.filter((v) => v.classId === id))
+    : fleet
+  const shown = limit ? picked.slice(0, limit) : picked
 
   return (
     <div
@@ -38,7 +54,7 @@ export default function FleetGrid({ navigate, limit }: FleetGridProps) {
           vehicle={v}
           index={i}
           onBook={() => {
-            setBookingIntent({ vehicleClass: v.classId })
+            setBookingIntent({ vehicleClass: v.classId, ...(serviceId ? { serviceId } : {}) })
             navigate('booking')
           }}
         />

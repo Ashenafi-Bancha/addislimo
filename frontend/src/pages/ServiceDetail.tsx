@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { useRouter } from '@/app/router'
 import type { Page } from '@/app/routes'
 import CategoryShowcase from '@/components/sections/CategoryShowcase'
+import FleetGrid from '@/components/sections/FleetGrid'
 import PlaceTabs from '@/components/sections/PlaceTabs'
 import Reveal from '@/components/ui/Reveal'
 import { cardTopRule, raisedCard } from '@/components/ui/cardStyles'
@@ -36,6 +37,7 @@ export default function ServiceDetail({ navigate }: Props) {
   const service = serviceBySlug.get(slug)
 
   const { destinationGroups } = useContent('airport')
+  const { venues } = useContent('corporate')
 
   const related = useMemo(
     () => serviceCatalog.filter((s) => s.slug !== slug).slice(0, 3),
@@ -58,9 +60,25 @@ export default function ServiceDetail({ navigate }: Props) {
     )
   }
 
-  const group = service.showcase?.placeGroup
-    ? destinationGroups.find((g) => g.id === service.showcase?.placeGroup)
-    : undefined
+  /**
+   * `corporate` is assembled from the venue list the Corporate page already
+   * shows, rather than copied into `airport.ts`: the airport page renders
+   * every group in that file as a tab, and conference venues are not airport
+   * destinations. One editable list, shown in two places.
+   */
+  const groupId = service.showcase?.placeGroup
+  const group =
+    groupId === 'corporate'
+      ? {
+          id: 'corporate',
+          label: 'Venues we serve',
+          blurb:
+            'Headquarters, conference centres and the hotels delegations stay in, on standing corporate arrangements.',
+          places: venues,
+        }
+      : groupId
+        ? destinationGroups.find((g) => g.id === groupId)
+        : undefined
 
   const book = () => {
     setBookingIntent({ serviceId: service.serviceId })
@@ -192,6 +210,65 @@ export default function ServiceDetail({ navigate }: Props) {
       {/* For the tours, the Explore Addis catalogue by category. */}
       {service.showcase?.categories && (
         <CategoryShowcase cats={service.showcase.categories} navigate={navigate} tone="band" />
+      )}
+
+      {/* Where the car is the decision - a wedding, a prom - the cars
+          themselves, each one booking its own class. */}
+      {service.showcase?.fleetClasses && (
+        <section
+          style={{
+            padding: '80px 48px',
+            background: 'var(--charcoal)',
+            borderTop: '1px solid rgba(255,255,255,0.06)',
+          }}
+        >
+          <div style={{ maxWidth: 1380, margin: '0 auto' }}>
+            <Reveal>
+              <p className="label-caps" style={{ color: 'var(--gold)', marginBottom: 14 }}>
+                {t('The cars for it')}
+              </p>
+              <h2
+                style={{
+                  fontFamily: 'var(--font-display)',
+                  fontSize: 'clamp(26px, 3.4vw, 42px)',
+                  fontWeight: 700,
+                  color: '#FFFFFF',
+                  lineHeight: 1.12,
+                  margin: '0 0 14px',
+                }}
+              >
+                {t('Arrive in one of these.')}
+              </h2>
+              <p style={{ fontSize: 15, color: 'rgba(255,255,255,0.7)', maxWidth: 620, lineHeight: 1.7, margin: '0 0 34px' }}>
+                {t('Choosing one here carries it into the booking form, so the question is not asked twice.')}
+              </p>
+            </Reveal>
+
+            <FleetGrid navigate={navigate} classes={service.showcase.fleetClasses} serviceId={service.serviceId} />
+
+            <Reveal>
+              <button
+                onClick={() => navigate('fleet')}
+                className="arrow-host"
+                style={{
+                  marginTop: 32,
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-body)',
+                  fontSize: 11,
+                  fontWeight: 700,
+                  letterSpacing: '0.16em',
+                  textTransform: 'uppercase',
+                  color: 'var(--gold)',
+                }}
+              >
+                {t('See the whole fleet')} <span className="arrow-slide">→</span>
+              </button>
+            </Reveal>
+          </div>
+        </section>
       )}
 
       {/* Other services */}

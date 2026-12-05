@@ -160,6 +160,21 @@ export const am: Record<string, string> = {
   'Elegant transport for weddings, prom and graduation nights.':
     'ለሠርግ፣ ለፕሮምና ለምረቃ ምሽቶች የተዋበ ትራንስፖርት።',
 
+  /* ── The wedding, prom and corporate sections ── */
+  'The cars for it': 'ለዚህ የሚሆኑ መኪኖች',
+  'Arrive in one of these.': 'በአንዱ ይድረሱ።',
+  'Choosing one here carries it into the booking form, so the question is not asked twice.':
+    'እዚህ አንዱን መምረጥ ወደ ማስያዣ ቅጹ ይዞት ይሄዳል፤ ጥያቄው ሁለቴ አይጠየቅም።',
+  'See the whole fleet': 'ሁሉንም ተሽከርካሪዎች ይመልከቱ',
+  'Venues we serve': 'የምናገለግላቸው ስፍራዎች',
+  'Headquarters, conference centres and the hotels delegations stay in, on standing corporate arrangements.':
+    'ዋና መሥሪያ ቤቶች፣ የስብሰባ ማዕከላትና ልዑካን የሚያርፉባቸው ሆቴሎች፣ በቋሚ የድርጅት ስምምነት።',
+  'The UNECA compound, on standing corporate and delegation cover.':
+    'የUNECA ግቢ፣ በቋሚ የድርጅትና የልዑካን አገልግሎት።',
+  'Across Addis Ababa': 'በመላው አዲስ አበባ',
+  'Wherever your visitors are staying, on one corporate account.':
+    'እንግዶችዎ በማንኛውም ቦታ ቢያርፉ፣ በአንድ የድርጅት ሒሳብ።',
+
   /* ── The fleet page and the header's Fleet link ── */
   Fleet: 'ተሽከርካሪዎች',
   'Every Car We Run,': 'የምናንቀሳቅሰው እያንዳንዱ መኪና፣',

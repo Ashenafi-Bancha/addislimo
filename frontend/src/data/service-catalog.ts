@@ -2,7 +2,7 @@ import promHero from '@/assets/images/services/prom.webp'
 import weddingHero from '@/assets/images/services/wedding.webp'
 import type { Page } from '@/app/routes'
 import type { Category } from './destinations'
-import type { ServiceId } from '@/types'
+import type { ServiceId, VehicleClassId } from '@/types'
 
 /**
  * The full service catalogue rendered on the Services page.
@@ -33,12 +33,17 @@ export interface CatalogService {
   cta: string
   /**
    * The richer content this service owns, shown on its detail page.
-   * `placeGroup` is a tab id in `data/airport.ts`; `categories` are Explore
-   * Addis categories.
+   *
+   * `placeGroup` is a tab id in `data/airport.ts`, or `corporate`, which is
+   * built from the venue list in `data/corporate.ts` so the client edits it
+   * in one place rather than two. `categories` are Explore Addis categories.
+   * `fleetClasses` shows the cars of those classes, for the services where
+   * the car is the thing being chosen.
    */
   showcase?: {
     placeGroup?: string
     categories?: Category[]
+    fleetClasses?: VehicleClassId[]
   }
 }
 
@@ -111,6 +116,7 @@ export const serviceCatalog: CatalogService[] = [
     features: ['Account management', 'Monthly invoicing', 'Priority scheduling', 'Multi-passenger coordination', 'Conference transfers', 'NGO & embassy service'],
     page: 'corporate',
     cta: 'Request Corporate Service',
+    showcase: { placeGroup: 'corporate' },
   },
   {
     // Document pp.3–5 — the tour categories, gathered under one entry
@@ -180,6 +186,7 @@ export const serviceCatalog: CatalogService[] = [
     features: ['Bride and groom vehicle', 'Guest and family transfers', 'Decorated premium vehicles', 'Venue-to-venue coordination', 'Photography stops', 'Group scheduling'],
     page: 'booking',
     cta: 'Plan Wedding Transport',
+    showcase: { fleetClasses: ['limousine', 'luxury', 'coach'] },
   },
   {
     // Document p.5 — "other service"
@@ -193,6 +200,7 @@ export const serviceCatalog: CatalogService[] = [
     features: ['Prom and graduation nights', 'Group bookings', 'Premium vehicle classes', 'Parent-arranged reservations', 'Fixed pick-up and return times', 'Vetted chauffeurs'],
     page: 'booking',
     cta: 'Book Prom Transport',
+    showcase: { fleetClasses: ['limousine', 'coach'] },
   },
 ]
 
