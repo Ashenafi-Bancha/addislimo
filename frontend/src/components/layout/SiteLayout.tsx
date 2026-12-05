@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { isAdminConsolePage, type Page, type RouteDefinition } from '@/app/routes'
-import BackToHome from '@/components/ui/BackToHome'
+import BackLink from '@/components/ui/BackLink'
 import ScrollProgress from '@/components/ui/ScrollProgress'
 import Footer from './Footer'
 import Nav from './Nav'
@@ -44,7 +44,7 @@ export default function SiteLayout({ chrome, page, navigate, children }: SiteLay
         style={{ position: 'relative' }}
       >
         {/* Admin pages carry their own "Back to Site" link in the sidebar. */}
-        {withChrome && page !== 'home' && <BackToHome navigate={navigate} />}
+        {withChrome && page !== 'home' && <BackLink />}
         {children}
       </main>
 

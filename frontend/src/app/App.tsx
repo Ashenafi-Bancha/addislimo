@@ -9,6 +9,7 @@ import Corporate from '@/pages/Corporate'
 import ExploreAddis from '@/pages/ExploreAddis'
 import Home from '@/pages/Home'
 import ServiceDetail from '@/pages/ServiceDetail'
+import Fleet from '@/pages/Fleet'
 import Services from '@/pages/Services'
 import { useLang } from '@/features/i18n'
 import { useRouter } from './router'
@@ -28,6 +29,7 @@ const AdminLogin = lazy(() => import('@/pages/AdminLogin')) as unknown as PageCo
 const pageComponents: Record<Page, PageComponent> = {
   home: Home,
   services: Services,
+  fleet: Fleet,
   airport: AirportTransfer,
   explore: ExploreAddis,
   corporate: Corporate,

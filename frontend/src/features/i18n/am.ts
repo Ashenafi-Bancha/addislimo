@@ -160,6 +160,24 @@ export const am: Record<string, string> = {
   'Elegant transport for weddings, prom and graduation nights.':
     'ለሠርግ፣ ለፕሮምና ለምረቃ ምሽቶች የተዋበ ትራንስፖርት።',
 
+  /* ── The fleet page and the header's Fleet link ── */
+  Fleet: 'ተሽከርካሪዎች',
+  'Every Car We Run,': 'የምናንቀሳቅሰው እያንዳንዱ መኪና፣',
+  'Photographed.': 'በፎቶ ተነስቷል።',
+  'From an executive sedan to a stretch limousine and a twenty-eight seat coach. Every car below is one of ours, and choosing one here carries it into the booking form.':
+    'ከኤክዚኪዩቲቭ ሴዳን እስከ ስትሬች ሊሞዚንና ሃያ ስምንት ሰው አውቶብስ። ከታች ያለው እያንዳንዱ መኪና የእኛ ነው፤ አንዱን መምረጥ ወደ ማስያዣ ቅጹ ይዞት ይሄዳል።',
+  'How we price it': 'ዋጋ የምናወጣበት መንገድ',
+  'You book a class, not a number plate.': 'የሚያስይዙት ዓይነቱን እንጂ የታርጋ ቁጥሩን አይደለም።',
+  'The exact car comes from our partner network on the day, matched to the class you choose. Several of the cars above share a class.':
+    'ትክክለኛው መኪና በዕለቱ ከአጋሮቻችን አውታረ መረብ፣ ከመረጡት ዓይነት ጋር ተዛምዶ ይመጣል። ከላይ ካሉት መኪኖች በርካቶቹ አንድ ዓይነት ይጋራሉ።',
+  '{capacity} passengers': '{capacity} ተሳፋሪዎች',
+  '1 car in this class': 'በዚህ ዓይነት 1 መኪና',
+  '{n} cars in this class': 'በዚህ ዓይነት {n} መኪኖች',
+  'Not sure which one you need?': 'የትኛው እንደሚያስፈልግዎ እርግጠኛ አይደሉም?',
+
+  /* ── The back control, which names where it returns to ── */
+  'Back to {page}': 'ወደ {page} ይመለሱ',
+
   /* ── Fleet: the six bookable classes ── */
   'Executive Sedan': 'ኤክዚኪዩቲቭ ሴዳን',
   'Premium SUV': 'ፕሪሚየም SUV',

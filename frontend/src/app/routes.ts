@@ -10,6 +10,7 @@
 export const routes = {
   home: { path: '/', title: 'Home', chrome: 'site' },
   services: { path: '/services', title: 'Services', chrome: 'site' },
+  fleet: { path: '/fleet', title: 'Our Fleet', chrome: 'site' },
   airport: { path: '/airport-transfer', title: 'Airport Transfer', chrome: 'site' },
   explore: { path: '/explore-addis', title: 'Explore Addis', chrome: 'site' },
   corporate: { path: '/corporate', title: 'Corporate', chrome: 'site' },

@@ -1,28 +1,41 @@
 import { useState } from 'react'
-import type { Page } from '@/app/routes'
-import { t } from '@/features/i18n'
-
-interface BackToHomeProps {
-  navigate: (page: Page) => void
-}
+import { routes } from '@/app/routes'
+import { useRouter } from '@/app/router'
+import { t, tf } from '@/features/i18n'
 
 /**
- * "Back to Home" control shown on every page except the home page itself.
+ * The back control shown on every page except home.
+ *
+ * It used to say "Back to Home" and always go home, which was wrong wherever
+ * home was not where the reader came from: choosing a car on the fleet page,
+ * reading the Hummer's service page, then being offered a trip to the home
+ * page rather than back to the fleet. Now it names its destination — "Back to
+ * Fleet" — and steps back through the browser's own history, so forward still
+ * works and a long trail unwinds one page at a time.
+ *
+ * Opened cold on a pasted link there is nothing of ours behind the page, and
+ * then it says "Back to Home" and means it. See `previousPage` in
+ * `app/router.tsx` for why the browser's history is not read directly.
  *
  * Positioned absolutely at the top of `<main>` rather than fixed, so it sits
  * over each page's hero and then scrolls away instead of following the reader
  * down the page. `SiteLayout` decides when to render it.
  */
-export default function BackToHome({ navigate }: BackToHomeProps) {
+export default function BackLink() {
+  const { previousPage, back } = useRouter()
   const [hovered, setHovered] = useState(false)
+
+  const label = previousPage
+    ? tf('Back to {page}', { page: t(routes[previousPage].title) })
+    : t('Back to Home')
 
   return (
     <button
       className="back-to-home"
-      onClick={() => navigate('home')}
+      onClick={back}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      aria-label={t('Back to home page')}
+      aria-label={label}
       style={{
         position: 'absolute',
         top: 92,
@@ -62,7 +75,7 @@ export default function BackToHome({ navigate }: BackToHomeProps) {
       >
         ←
       </span>
-      {t('Back to Home')}
+      {label}
     </button>
   )
 }

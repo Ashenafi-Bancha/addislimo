@@ -53,6 +53,7 @@ export interface NavLink {
 export const mainNav: NavLink[] = [
   { label: 'Home', page: 'home' },
   { label: 'Services', page: 'services' },
+  { label: 'Fleet', page: 'fleet' },
   { label: 'Airport', page: 'airport' },
   { label: 'Corporate', page: 'corporate' },
   { label: 'Explore Addis', page: 'explore' },
