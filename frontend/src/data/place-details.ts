@@ -1,4 +1,5 @@
 import type { ServiceId } from '@/types'
+import { getLang, t } from '@/features/i18n'
 import { photoBySlug } from './place-photos'
 
 /**
@@ -124,9 +125,47 @@ export const placeDetails: Record<string, PlaceDetail> = {
   CMC: { area: 'North-east', desc: 'Family housing out towards Megenagna.' },
 }
 
+/**
+ * This table's entry for a place, by the name as it is being displayed.
+ *
+ * The lists in `airport.ts` are editable content, so `translateContent` has
+ * already rendered them into Amharic by the time a card is drawn, while this
+ * table is keyed in English. Looking up the displayed name directly therefore
+ * missed every translated place, and the district cards lost their area,
+ * description and photograph to the fallback.
+ *
+ * The reverse index is built from this table's own keys rather than from the
+ * whole dictionary, because reversing the dictionary is ambiguous: `'AU
+ * Headquarters'` and `'African Union Headquarters'` share one Amharic string,
+ * and only the second has an entry here. Translating the keys we actually
+ * hold cannot pick the wrong one.
+ */
+export function detailFor(name: string): PlaceDetail | undefined {
+  return placeDetails[name] ?? placeDetails[englishName(name)]
+}
+
 /** The booking destination for a place: its override, or its own name. */
 export function destinationFor(name: string): string {
-  return placeDetails[name]?.destination ?? name
+  const detail = detailFor(name)
+  if (detail?.destination) return detail.destination
+  // English wherever the dictionary knows the name: this reaches a dispatcher
+  // and the server, neither of which reads the site in Amharic.
+  const english = englishName(name)
+  return english in placeDetails ? english : name
+}
+
+let index: { lang: string; byTranslation: Record<string, string> } | null = null
+
+/** The English key whose translation is `name`, or `name` unchanged. */
+function englishName(name: string): string {
+  const lang = getLang()
+  if (lang === 'en') return name
+  if (index?.lang !== lang) {
+    const byTranslation: Record<string, string> = {}
+    for (const key of Object.keys(placeDetails)) byTranslation[t(key)] = key
+    index = { lang, byTranslation }
+  }
+  return index.byTranslation[name] ?? name
 }
 
 /**

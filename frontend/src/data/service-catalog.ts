@@ -147,6 +147,7 @@ export const serviceCatalog: CatalogService[] = [
     features: ['Direct transport between two points', 'Meeting to meeting', 'City-wide coverage', 'Fixed transparent pricing', 'On-demand or pre-booked', 'Executive chauffeur'],
     page: 'booking',
     cta: 'Book City Transfer',
+    showcase: { placeGroup: 'city-areas' },
   },
   {
     // Document p.5 — "other service"
@@ -160,6 +161,7 @@ export const serviceCatalog: CatalogService[] = [
     features: ['By the hour or the full day', 'Driver stays with you', 'Multiple stops', 'Dedicated vehicle', 'Business meetings', 'Events & shopping'],
     page: 'booking',
     cta: 'Book Hourly Service',
+    showcase: { fleetClasses: ['sedan', 'suv', 'luxury', 'van'] },
   },
   {
     // Document p.5 — "other service"
@@ -173,6 +175,7 @@ export const serviceCatalog: CatalogService[] = [
     features: ['Embassy and mission travel', 'Discreet and professional', 'Reliable scheduling', 'Airport transfers', 'Delegation support', 'Confidentiality assured'],
     page: 'booking',
     cta: 'Request Diplomatic Service',
+    showcase: { placeGroup: 'diplomatic' },
   },
   {
     // Document p.5 — "other service"

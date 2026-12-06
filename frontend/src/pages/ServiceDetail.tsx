@@ -4,6 +4,7 @@ import type { Page } from '@/app/routes'
 import CategoryShowcase from '@/components/sections/CategoryShowcase'
 import FleetGrid from '@/components/sections/FleetGrid'
 import PlaceTabs from '@/components/sections/PlaceTabs'
+import type { DestinationGroup } from '@/data/airport'
 import Reveal from '@/components/ui/Reveal'
 import { cardTopRule, raisedCard } from '@/components/ui/cardStyles'
 import { pillGhost, pillGold } from '@/components/ui/buttonStyles'
@@ -66,19 +67,7 @@ export default function ServiceDetail({ navigate }: Props) {
    * every group in that file as a tab, and conference venues are not airport
    * destinations. One editable list, shown in two places.
    */
-  const groupId = service.showcase?.placeGroup
-  const group =
-    groupId === 'corporate'
-      ? {
-          id: 'corporate',
-          label: 'Venues we serve',
-          blurb:
-            'Headquarters, conference centres and the hotels delegations stay in, on standing corporate arrangements.',
-          places: venues,
-        }
-      : groupId
-        ? destinationGroups.find((g) => g.id === groupId)
-        : undefined
+  const group = resolveGroup(service.showcase?.placeGroup, destinationGroups, venues)
 
   const book = () => {
     setBookingIntent({ serviceId: service.serviceId })
@@ -286,6 +275,71 @@ export default function ServiceDetail({ navigate }: Props) {
       </section>
     </div>
   )
+}
+
+/**
+ * The list of places a service's tab shows.
+ *
+ * Most services name a group in `data/airport.ts` and get it back unchanged.
+ * The four below are assembled instead, from lists the site already holds and
+ * the client already edits, because they have no list of their own: the
+ * client's service document gives Point-to-Point, Hourly and Diplomatic a
+ * description and nothing else.
+ *
+ * They are assembled here rather than added to `airport.ts` for a concrete
+ * reason: the Airport Transfer page renders every group in that file as a
+ * tab, and a conference centre is not an airport destination. Every place
+ * named below already has its district and description in
+ * `data/place-details.ts`, so none of this invents a fact about the business.
+ */
+function resolveGroup(
+  id: string | undefined,
+  groups: DestinationGroup[],
+  venues: string[],
+): DestinationGroup | undefined {
+  if (!id) return undefined
+  const placesOf = (gid: string) => groups.find((g) => g.id === gid)?.places ?? []
+  const unique = (...lists: string[][]) => [...new Set(lists.flat())]
+
+  switch (id) {
+    case 'corporate':
+      return {
+        id,
+        label: 'Venues we serve',
+        blurb:
+          'Headquarters, conference centres and the hotels delegations stay in, on standing corporate arrangements.',
+        places: venues,
+      }
+
+    // Point-to-point goes between the districts, so it shows the districts:
+    // the city-tour route and the residential areas, which between them are
+    // the parts of Addis the site already describes.
+    case 'city-areas':
+      return {
+        id,
+        label: 'Areas we cover',
+        blurb:
+          'Between any two addresses in the city. These are the districts we run between most, and the list is not a limit.',
+        places: unique(placesOf('city-tour'), placesOf('expats')),
+      }
+
+    // Diplomatic travel goes to the institutions, and lives in the two
+    // quarters around them.
+    case 'diplomatic':
+      return {
+        id,
+        label: 'Missions and institutions',
+        blurb:
+          'The institutions our diplomatic clients travel to, and the two quarters most missions sit in.',
+        // Translated here because the rest of the list arrives translated:
+      // these two are written in this file rather than read from content,
+      // and untranslated they would sit in English among Amharic neighbours.
+      places: unique(placesOf('summit'), [t('Kazanchis'), t('Old Airport Sarbet')]),
+      }
+
+    default:
+      return groups.find((g) => g.id === id)
+  }
 }
 
 function RelatedCard({

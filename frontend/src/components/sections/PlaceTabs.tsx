@@ -7,7 +7,7 @@ import type { DestinationGroup } from '@/data/airport'
 import {
   AIRPORT_PICKUP,
   destinationFor,
-  placeDetails,
+  detailFor,
   serviceByGroupId,
   type PlaceDetail,
 } from '@/data/place-details'
@@ -146,7 +146,7 @@ export default function PlaceTabs({ eyebrow, title, accent, groups, serviceId, n
             <PlaceCard
               key={name}
               name={name}
-              detail={placeDetails[name]}
+              detail={detailFor(name)}
               index={i}
               onBook={() => book(active, name)}
             />

@@ -160,6 +160,14 @@ export const am: Record<string, string> = {
   'Elegant transport for weddings, prom and graduation nights.':
     'ለሠርግ፣ ለፕሮምና ለምረቃ ምሽቶች የተዋበ ትራንስፖርት።',
 
+  /* ── The assembled groups: point-to-point and diplomatic ── */
+  'Areas we cover': 'የምንሸፍናቸው አካባቢዎች',
+  'Between any two addresses in the city. These are the districts we run between most, and the list is not a limit.':
+    'በከተማዋ ውስጥ በማንኛውም ሁለት አድራሻዎች መካከል። እነዚህ በብዛት የምንመላለስባቸው ሰፈሮች ናቸው፤ ዝርዝሩ ገደብ አይደለም።',
+  'Missions and institutions': 'ሚሲዮኖችና ተቋማት',
+  'The institutions our diplomatic clients travel to, and the two quarters most missions sit in.':
+    'የዲፕሎማሲ ደንበኞቻችን የሚጓዙባቸው ተቋማትና አብዛኞቹ ሚሲዮኖች የሚገኙባቸው ሁለቱ ሰፈሮች።',
+
   /* ── The wedding, prom and corporate sections ── */
   'The cars for it': 'ለዚህ የሚሆኑ መኪኖች',
   'Arrive in one of these.': 'በአንዱ ይድረሱ።',
